@@ -1,0 +1,12 @@
+{
+  "file": "reports/final/BaoCao_TGMT_final.docx",
+  "sha256": "37becf2ec692ae28dbde746630138d01a836fda52b94c3f763908a05b3a0523c",
+  "pages_rendered_and_reviewed": 27,
+  "figures_numbered": 14,
+  "tables_numbered": 21,
+  "bibliographic_entries": 13,
+  "visual_review": "All pages inspected; final render pixel-identical to reviewed version.",
+  "numeric_checks": "Original key metric table cells preserved.",
+  "pending": "Original gesture-image provenance and licenses still require project collection records.",
+  "backup": "reports/final/backups/BaoCao_TGMT_final_before_revision_05c290f64e50.docx"
+}

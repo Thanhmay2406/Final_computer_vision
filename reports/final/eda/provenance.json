@@ -1,0 +1,101 @@
+{
+  "seed": 42,
+  "dataset_root": "data/",
+  "source_sha256": "541f42589fa294ae7b4fff4494293b4a280ea514147e1fa86dc696a094f71b08",
+  "source_preparation_report_sha256": "cfe3575de1e703f9095919d4dbab9797f28e215a21e3f5242427415673bf5476",
+  "no_hand_log_sha256": "34266e14fbb8e673fb190f267a0d9d35fb11118cb1fe4b8db1d56096dd16c46c",
+  "eda_notebook_sha256": "07f46f7f6d3cd81e9b84e274a4047dc695ce77b27552143f810bc4f9a2a3a989",
+  "source_count": 38687,
+  "initial_no_hand_count": 3747,
+  "source_split_counts": {
+    "train": 27080,
+    "validation": 5803,
+    "test": 5804
+  },
+  "figures": [
+    {
+      "file": "eda_01_class_balance.png",
+      "title": "Phân bố 6 lớp nguồn",
+      "source": "notebooks/EDA.ipynb, cell 7, output 3",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "b733b7adb449d4132044003debc23182bf8035c717366a564db745046d744937"
+    },
+    {
+      "file": "eda_02_initial_no_hand.png",
+      "title": "Log phát hiện tay ban đầu",
+      "source": "notebooks/EDA.ipynb, cell 9, output 1",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "c273ca130e8eb36d4569b7361da5707a2c1629990c1194c0dc445a64334633b9"
+    },
+    {
+      "file": "eda_03_source_gallery.png",
+      "title": "Gallery ảnh nguồn theo lớp",
+      "source": "notebooks/EDA.ipynb, cell 13, output 1",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "c99dce83ca5b26f282dcc6f924d61ea42e0ea2fde0fc16e0d7cbd4462c8c7890"
+    },
+    {
+      "file": "eda_04_image_sizes.png",
+      "title": "Kích thước ảnh nguồn trong mẫu",
+      "source": "notebooks/EDA.ipynb, cell 15, output 2",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "fefd3105322966ac9cf00b162e26ec1c9808ef42d5b5376d9598b1e47ef0ce1f"
+    },
+    {
+      "file": "eda_05_image_quality.png",
+      "title": "Chất lượng ảnh nguồn trong mẫu",
+      "source": "notebooks/EDA.ipynb, cell 15, output 3",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "d48f87be283b645a223ebaca1a81f15c91998ac43bd1b4cf6ec7514fe4eb061a"
+    },
+    {
+      "file": "eda_06_source_coordinates.png",
+      "title": "Phân bố tọa độ landmark nguồn",
+      "source": "notebooks/EDA.ipynb, cell 17, output 3",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "13291b6b31b8e832c447897c46bb0f94bffb6362532d70875933b8395f11f660"
+    },
+    {
+      "file": "eda_07_fingertip_distances.png",
+      "title": "Khoảng cách đầu ngón đến cổ tay",
+      "source": "notebooks/EDA.ipynb, cell 17, output 5",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "992f99f5dac785b5bc3202329fa3de8c8fb922cca62f3ab97fcd5bc501c82fa7"
+    },
+    {
+      "file": "eda_08_representative_skeletons.png",
+      "title": "Khung xương đại diện từng lớp",
+      "source": "notebooks/EDA.ipynb, cell 19, output 1",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "8113ce9ae684400069ddb98e95936a5692291a3a90ba4d11ad4c44a07b0da4a8"
+    },
+    {
+      "file": "eda_09_landmark_variability.png",
+      "title": "Biến thiên landmark theo khớp và lớp",
+      "source": "notebooks/EDA.ipynb, cell 19, output 2",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "49120d785f1492ca7f0762422aa214f16742e10d7d661f9e013daf3e1fa580cf"
+    },
+    {
+      "file": "eda_10_source_pca.png",
+      "title": "PCA landmark nguồn",
+      "source": "notebooks/EDA.ipynb, cell 21, output 1",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "0c7a97bf52da01897f5015ab1503ca200f736c12595a918f3f05afd5f42995f1"
+    },
+    {
+      "file": "eda_11_class_distances.png",
+      "title": "Khoảng cách hình học giữa các lớp",
+      "source": "notebooks/EDA.ipynb, cell 23, output 2",
+      "scope": "Saved source EDA; image quality uses 200 images/class; landmarks supplied in data/metadata/manifest.csv.",
+      "sha256": "5e5313240ec3ca69b39007458fbe11c08fa138ed5d2c4a4bff19f43028e191e4"
+    },
+    {
+      "file": "eda_12_split_distribution.png",
+      "title": "Phân bố 6 lớp theo split của data/",
+      "source": "data/metadata/manifest.csv",
+      "scope": "All 38,687 source records; fixed source split, no resplitting.",
+      "sha256": "8002ea36c79e5f67c6c8f2ee6253249501d0bfc424ce3acc041aa0aabc1a7b67"
+    }
+  ]
+}

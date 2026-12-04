@@ -1,0 +1,7 @@
+{
+  "experiment_id": "runtime_pair_mediapipe_20261127",
+  "old_runtime": {"python": "3.11.17", "environment": "/tmp/gesture-mediapipe-0.10.21", "mediapipe": "0.10.21", "numpy": "1.26.4", "Pillow": "11.1.0", "opencv-contrib-python": "4.11.0.86", "device": "CPU", "uv_pip_check": "passed"},
+  "deployment_runtime": {"python": "3.14.10", "environment": "~/.venv", "mediapipe": "1.1.0", "numpy": "2.5.3", "Pillow": "12.3.0", "opencv-contrib-python": "5.0.0", "device": "CPU"},
+  "dependency_changes": "Only the isolated /tmp environment was created; shared and repository environments were not changed.",
+  "timing_caveat": "Interpreter and supporting dependency profiles differ; latency is descriptive and cannot be attributed solely to MediaPipe version."
+}

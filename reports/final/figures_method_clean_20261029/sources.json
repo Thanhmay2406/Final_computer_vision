@@ -1,0 +1,47 @@
+{
+  "generator": "scripts/build_report_figures.py",
+  "command": "--method-only-clean --output reports/final/figures_method_clean_20261029",
+  "inputs": {
+    "results_v2/revision_20261025/source_data/metadata/annotation_exclusions.csv": "8840283e55cba3e2390fd40b6ce911d1d8b9e7832f2e207f2cceef22a3544144",
+    "results_v2/revision_20261025/source_data/metadata/manifest.csv": "fdd5bf3d422c0fadf973cf5450bda649bdd243a647e800b62a62cc8c4a90dadf",
+    "results_v2/revision_20261025/source_data/metadata/cross_split_similarity.csv": "6876ca780163690c3fa1f2420cc758dfb76ab8e2160ef900097df5477995ccd9",
+    "results_v2/revision_20261025/source_data/metadata/similarity_exclusions.csv": "61b6a37209e02bd9141affeaa44b0226c50ff5772a4d6ba5f9d0059382ca3cd0",
+    "results_v2/revision_20261025/derived_data/metadata/manifest.csv": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+    "results_v2/revision_20261025/derived_data/metadata/rejections.csv": "d53363b8fb2a990bc3952273c6023b706ce4b25fc9c287f2289bcfa2acf4d83b",
+    "results_v2/revision_20261025/derived_data/metadata/preparation_report.json": "93af69f23ee2112902876d26b7096832cc5b197e51958fe9b14b02f0231ccbba",
+    "results_v2/revision_20261025/source_data/metadata/source_report.json": "5ce1adbb8fed4017ec89642ac120d06eaec36b794b3709e44f47013bb0b03120",
+    "reports/revision_20261025/eda/gallery_samples.csv": "0b98331fc8e3526f0d570e56f844002f5166daa9a7b2355ef708d82f2e922cb6",
+    "handgesture/data.py": "02ea8a50f393e5c7853f07447ddcec8072830c8e1e62918fe97c5bd490604235",
+    "handgesture/live.py": "148985d9d473fbb1c5e94b3d3fd21c2b2db574d4d007eb399604a03d26f5fa34",
+    "handgesture/preprocessing.py": "6d8fbfb7fddcc61ba0405cf0677b3e44e269b5518c7916ee840672d5a0782968",
+    "handgesture/revision.py": "77e1c85d56ca8691a2e7487e7118733bc269fd47b045cd92fe6b1faf88310883",
+    "scripts/run_repair_training.py": "cbfdb870439c2795f8d6013ddb7507e15e353c64112c98e67d6e32d248a47a32",
+    "scripts/build_report_figures.py": "5e55ad82ac639cbade2938e934525905ad09a6063bca4eaa707af4e699c6c8fb",
+    "results_v2/revision_20261025/source_data/train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg": "52fd676246eb8ec08260311ec190e379f58235b447021ac32a425d0a683ac7f7",
+    "results_v2/revision_20261025/derived_data/images/train/peace/566c8765b4cce445ad6626264efa6e0a80dc622b124b012bff03d1de3b61ca3a.png": "74b289f4705171d83ff3587976b13241b58b0eb35e246ee47a9fe44dcaf58026"
+  },
+  "figures": [
+    {
+      "id": "F02",
+      "caption": "Một mẫu peace thuộc train: ảnh nguồn với hộp ROI, phép chiếu x/y của 21 landmark chuẩn hóa và ROI. Không phải landmark thô chồng lên ảnh; z vẫn thuộc vector 63 chiều.",
+      "files": [
+        "F02_landmark_roi.png",
+        "F02_landmark_roi.svg"
+      ],
+      "sources": [
+        "results_v2/revision_20261025/source_data/train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg",
+        "results_v2/revision_20261025/derived_data/images/train/peace/566c8765b4cce445ad6626264efa6e0a80dc622b124b012bff03d1de3b61ca3a.png"
+      ],
+      "sample_ids": [
+        "train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg"
+      ],
+      "split": "train",
+      "raw_landmark_overlay": false
+    }
+  ],
+  "outputs": {
+    "F02_landmark_roi.png": "f8c997f47215f54ed58f744065fb6f857a86987b92417bffc7f9f5cd342022df",
+    "F02_landmark_roi.svg": "098c4409a895027c40fd545379d0942356572547ed4f44f4e782b56ec82c7e7e"
+  },
+  "titles_and_wrist_annotation": false
+}

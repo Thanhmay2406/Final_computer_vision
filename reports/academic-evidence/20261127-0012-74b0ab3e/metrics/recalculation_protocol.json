@@ -1,0 +1,26 @@
+{
+  "experiment_id": "revision_20261025-full",
+  "source_artifact": "full_experiment/seed_{42,43,44}/source_test_predictions.csv",
+  "source_samples_per_seed": 5367,
+  "accepted_samples_per_seed": 4715,
+  "seed_sample_ids_identical": true,
+  "denominators": {
+    "source_success": "all 5367 source rows",
+    "conditional_accuracy": "4715 accepted rows"
+  },
+  "rejected_input_handling": "missing prediction counts as source failure and contributes zero true-class recall",
+  "macro_recall_labels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "prediction_file_sha256": {
+    "42": "a379fd488ff0ae2a263ee9e78de85093c837c34a4b1b647424c6b1720b44c4f5",
+    "43": "ea2d0f4e1ac2a14829f2ddbb414e61f47b210b7747e236c62aa79d02d0d9f564",
+    "44": "f31760253d89e77c83f88d71cfe4ffa8ea1a7a529596e38ed0d7160e4846af13"
+  },
+  "recalculation": "pandas counts from original saved predictions; no model output or predictions edited"
+}

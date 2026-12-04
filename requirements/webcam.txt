@@ -1,0 +1,13 @@
+# Python 3.14: CPU webcam deployment profile shared-python314.
+# Install CPU Torch separately with webcam-torch.txt; no Kaggle/Jupyter/test tools.
+numpy==2.5.3
+pandas==3.0.6
+Pillow==12.3.0
+scikit-learn==1.9.1
+joblib==1.6.0
+mediapipe==1.1.0
+opencv-contrib-python==5.0.0.93
+threadpoolctl==3.7.0
+# Required by the existing shared environment/deployment-report imports.
+matplotlib==3.11.2
+ipython==9.17.1

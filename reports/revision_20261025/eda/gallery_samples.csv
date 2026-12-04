@@ -1,0 +1,7 @@
+gesture,split,sample_id,source_image_path,roi_image_path
+fist,train,train_val_fist/16b3353e-10dd-4157-86b2-1a4a124f7151.jpg,train_val_fist/16b3353e-10dd-4157-86b2-1a4a124f7151.jpg,images/train/fist/19965304cb65041b20244265278221dd1071e243df8b6424474d960ece731240.png
+one,train,train_val_one/c93fbe51-fd0e-4e49-9e73-3768931febec.jpg,train_val_one/c93fbe51-fd0e-4e49-9e73-3768931febec.jpg,images/train/one/0ce3dadadea879937bc42c54913df217ee530f0406e9e1765364009d25b9775e.png
+peace,train,train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg,train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg,images/train/peace/566c8765b4cce445ad6626264efa6e0a80dc622b124b012bff03d1de3b61ca3a.png
+three,train,train_val_three/040ad75b-196a-4ed2-8b71-074a33b5d6da.jpg,train_val_three/040ad75b-196a-4ed2-8b71-074a33b5d6da.jpg,images/train/three/5975ad10f0c70d7a5931fefea1a9782c81ad14b8d53cf28723e3bf38ce351561.png
+four,train,train_val_four/160d66b8-2cf4-4cd2-9b8e-5eba6272f68c.jpg,train_val_four/160d66b8-2cf4-4cd2-9b8e-5eba6272f68c.jpg,images/train/four/a0140bcf17b7a76e216796ad3787247b8a906d6ae27f30d4fd922bcac36b1adb.png
+palm,train,train_val_palm/14e46955-2769-4301-a52a-7f271881c005.jpg,train_val_palm/14e46955-2769-4301-a52a-7f271881c005.jpg,images/train/palm/c8e07a62481a399fb723bdf64bd650a6236abe0366524d2c0023ae9f713d549e.png

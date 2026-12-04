@@ -1,49 +1,25 @@
-# Bản đồ source và dữ liệu
+# Bản đồ source và dữ liệu hiện hành
 
-Code đã tách theo trách nhiệm; giữ đường dẫn module/script để notebook generator, import và bộ test tiếp tục dùng cùng source. Lần tổ chức này không đổi thuật toán, checkpoint hoặc measured output.
-
-## Source chính
+Phiên chính: `revision_20261025`. Bộ model `manual_002` được giữ riêng để chạy webcam trong khi chưa có kết quả full mới được xác minh.
 
 | Vị trí | Trách nhiệm |
 |---|---|
-| `handgesture/preprocessing.py` | Detector IMAGE/VIDEO, 63 đặc trưng, ROI, fingerprint |
-| `handgesture/data.py` | Dataset/manifest, ID/split/hash, journal và mẫu bị loại |
-| `handgesture/models.py` | RF/MLP/CNN GAP/spatial/MobileNet và predictor |
-| `handgesture/training.py` | Train/validation/chọn CNN/finalize/verify/report |
-| `handgesture/live.py` | Webcam/video loop, làm mượt, trạng thái và render/timing |
-| `handgesture/benchmark.py` | Classifier CPU, cùng video ba model, chốt deployment |
-| `handgesture/runtime.py` | Stage, progress nguyên tử, CUDA check, wrapper deadline |
-| `handgesture/kernel_bootstrap.py` | Chuẩn bị và chuyển native kernel Kaggle tương thích |
-| `scripts/` | CLI, generator, smoke và công cụ Kaggle; xem README trong thư mục |
-| `tests/` | Kiểm tra geometry, dataset, model/output, notebook, runtime/watcher, webcam/benchmark |
-| `requirements/` | Môi trường local, Kaggle, CLI tools và lock đã kiểm thử |
+| `handgesture/` | Preprocessing, dataset, model, train, runtime, webcam và benchmark dùng chung; nguồn theo người, chọn ba seed, đánh giá trên nguồn và input cloud |
+| `handgesture/webcam_runtime.py` | Profile triển khai Python 3.14, bảo vệ tiến trình vision, preflight detector và kiểm tra inference sklearn; không đổi pipeline huấn luyện |
+| `scripts/` | CLI v2 và repair, notebook generator, smoke, hạ tầng Kaggle; xem [hướng dẫn](../scripts/README.md) |
+| `notebooks/kaggle_v2/` | Notebook v2 một seed và bộ sinh được giữ tương thích |
+| `requirements/` | Môi trường local, Kaggle, CLI và lock |
+| `tests/` | Test source dùng chung, v2 và repair; đã bỏ test công cụ baseline bị xóa |
+| `results_v2/revision_20261025/` | Archive nguồn, nguồn chia theo người, padding, dữ liệu dẫn xuất và bằng chứng thực nghiệm hiện hành |
+| `reports/revision_20261025/eda/` | Thống kê và hình EDA mới |
+| `results_v2/kaggle_full_manual_002/experiment/final/` | Ba checkpoint webcam, scaler, config, metric, dự đoán và comparison |
+| `results_v2/kaggle_full_manual_002/benchmarks/`, `acceptance/` | Bằng chứng đo CPU và nghiệm thu webcam cũ |
+| `reports/manual_002/` | Bản số liệu gọn, gồm validation của các CNN cũ, không chứa checkpoint |
+| `reports/final/` | DOCX hiện tại và tài nguyên hình, EDA, LaTeX, tham chiếu còn dùng |
+| `data/metadata/` | Metadata lịch sử phục vụ đối chiếu người; không còn ảnh baseline |
+| `notebooks/EDA.ipynb` | Snapshot EDA lịch sử dùng tái tạo hình báo cáo, không phải EDA revision |
+| `assets/` | Detector và pretrained weights |
 
-## Dữ liệu và output
+Đã dọn dataset `data_v2/`, archive local cũ, ảnh baseline, kết quả baseline, notebook/công cụ baseline, checkpoint trung gian manual_002, ZIP dư và backup. Không sửa nội dung metric/protocol hoặc hash nguồn để đổi đường dẫn lịch sử. Hồ sơ local về danh sách xóa, dung lượng và SHA-256 nằm tại `docs/implementation/repository_cleanup_20261027.json`.
 
-| Vị trí | Trạng thái và cách dùng |
-|---|---|
-| `data/` | Dữ liệu nguồn đã chuẩn bị; giữ nguyên baseline/source split |
-| `data_v2/` | Dữ liệu chuẩn từ full Kaggle manual_002; dùng với checkpoint full |
-| `data_v2_local_archive/` | Bản local cũ giữ để truy vết; cùng ID/split nhưng khác manifest và một số ROI/landmark |
-| `results/` | Baseline lịch sử, không trộn vào báo cáo full v2 |
-| `results_v2/kaggle_full_manual_002/experiment/` | Năm lượt train và ba model final, raw metrics/predictions/history được giữ nguyên |
-| `results_v2/kaggle_full_manual_002/notebook/` | Notebook thực thi và source tải từ Kaggle |
-| `results_v2/kaggle_full_manual_002/benchmarks/` | Benchmark CPU mới; tách riêng measured artifacts của Kaggle |
-| `results_v2/kaggle_full_manual_002/dataset` | Symlink `../../data_v2`; giữ tương thích đường dẫn tải xuống cũ |
-| `results_v2/kaggle_full_manual_002/downloads/` | Giữ results_v2.zip và manifest gốc; data_v2.zip đã bỏ sau kiểm tra byte từng member với dữ liệu giải nén |
-| `assets/` | Detector và weights pretrained, không xóa khi dọn output |
-
-Không sửa đường dẫn hoặc nội dung bên trong `run.json`, `metrics.json`, `selection.json` chỉ để thay chuỗi `/kaggle/working`: đó là provenance của phiên train. CLI nhận đường dẫn local riêng.
-
-Đã xóa staging preprocessing dở dang, thư mục smoke-download rỗng, cache có thể sinh lại và ZIP dữ liệu dư thừa. Danh sách/byte ở hồ sơ `docs/implementation/repository_cleanup.json` giữ local. Chỉ các thư mục dữ liệu dẫn xuất được chuyển; `data/`, `results/`, checkpoint, dự đoán và notebook phân phối được giữ nguyên.
-
-## Tài liệu
-
-- [Đối chiếu đề cương](proposal_audit.md): phần đạt, thiếu và thay đổi phạm vi đã thống nhất.
-- [Pipeline v2](pipeline_v2.md): protocol kỹ thuật.
-- [Dữ liệu baseline](data_preparation.md) và [Kaggle baseline](kaggle_training.md): lịch sử, không phải hướng dẫn chọn model full hiện hành.
-- Nhật ký `docs/implementation/` (giữ local): trạng thái hiện hành và cách đọc hồ sơ cũ.
-
-## Bản GitHub chia sẻ
-
-Trong bản clone mới, model nằm tại `models/manual_002/` sau khi tải Release, số liệu tại `reports/manual_002/`. Các thư mục data/results/results_v2 và archive ở trên mô tả workspace tác giả, không nằm trong Git. Xem README gốc để có lệnh chạy cho máy bạn.
+Dataset và checkpoint local được Git bỏ qua. Bản clone mới tải bộ webcam theo [README](../README.md); dữ liệu revision tái tạo theo [giao thức](Giao_Thuc_Thuc_Nghiem_Sua_Chua.md). Không thay dataset manual_002 bằng dữ liệu revision để benchmark bộ model cũ.

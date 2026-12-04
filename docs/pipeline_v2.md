@@ -1,8 +1,10 @@
 # Thiết kế và quy trình chạy v2
 
+Tài liệu này mô tả cơ chế v2 dùng chung và cấu hình lịch sử của model webcam manual_002. **Nguồn, split theo người, padding 0%, ba seed và cách đánh giá của phiên chính** được quy định tại [giao thức revision_20261025](Giao_Thuc_Thuc_Nghiem_Sua_Chua.md); các mô tả nguồn crop/padding 50% bên dưới chỉ áp dụng phiên cũ.
+
 ## Dữ liệu và preprocessing
 
-Nguồn là ảnh Kaggle hiện có trong `data/images/`; đây không phải ảnh webcam gốc. Preprocessing v2 chạy lại MediaPipe để xác định đầu vào có thể tái lập. Giữ nguyên `sample_id`, nhãn và split của mỗi mẫu nguồn. Không dùng lại landmark chưa rõ công thức từ CSV cũ.
+Nguồn lịch sử là ảnh Kaggle từng nằm trong `data/images/` (ảnh baseline đã dọn); đây không phải ảnh webcam gốc. Preprocessing v2 chạy lại MediaPipe để xác định đầu vào có thể tái lập. Giữ nguyên `sample_id`, nhãn và split của mỗi mẫu nguồn. Không dùng lại landmark chưa rõ công thức từ CSV cũ.
 
 Với ảnh W×H, landmark chuẩn hóa MediaPipe được chuyển thành `(xW,yH,zW)`. Trừ cổ tay, chia cho khoảng cách 3D lớn nhất tới cổ tay (epsilon 1e-6), flatten thành 63 float32. ROI lấy bbox x/y của 21 điểm, cạnh vuông bằng ceil(1,4 × cạnh bbox lớn nhất), căn giữa; phần ngoài ảnh padding đen. Crop lưu PNG để không thêm sai số JPEG giữa preprocessing offline/online. Không mirror trước suy luận, không đổi tay trái/phải. IMAGE offline và VIDEO online dùng cùng detector/config và cùng code hình học; tracking có thể cho landmark khác giữa hai chế độ.
 
@@ -46,12 +48,12 @@ results_v2/<experiment>/
     comparison/
 ```
 
-Ví dụ train local chỉ để smoke:
+Ví dụ train local một seed chỉ để smoke trên dữ liệu dẫn xuất mới (không thay workflow repair ba seed):
 
 ```bash
-python scripts/train_v2.py train --model rf --data-root data_v2 --output-dir /tmp/run-rf --smoke
-python scripts/train_v2.py train --model mlp --data-root data_v2 --output-dir /tmp/run-mlp --smoke --device cpu
-python scripts/train_v2.py train --model cnn --architecture mobilenet_v3_small --weights assets/pretrained/mobilenet_v3_small-047dcff4.pth --data-root data_v2 --output-dir /tmp/run-mobile --smoke --device cpu
+python scripts/train_v2.py train --model rf --data-root results_v2/revision_20261025/derived_data --output-dir /tmp/run-rf --smoke
+python scripts/train_v2.py train --model mlp --data-root results_v2/revision_20261025/derived_data --output-dir /tmp/run-mlp --smoke --device cpu
+python scripts/train_v2.py train --model cnn --architecture mobilenet_v3_small --weights assets/pretrained/mobilenet_v3_small-047dcff4.pth --data-root results_v2/revision_20261025/derived_data --output-dir /tmp/run-mobile --smoke --device cpu
 ```
 
 Finalization cần đủ ba CNN candidate cùng protocol. Đầu ra đã tồn tại không được ghi đè; dùng experiment mới. `train_v2.py verify` là read-only; `train_v2.py report` kiểm chứng artifact nguồn rồi tạo lại output dẫn xuất, giữ nguyên history và artifact đo. Baseline thiếu validation_predictions không được trộn vào pipeline v2. Các lượt smoke dùng weights fixture chỉ có ý nghĩa kiểm thử; trường pretrained ghi rõ TEST_FIXTURE_NOT_PRETRAINED và webcam từ chối checkpoint smoke.
@@ -76,4 +78,4 @@ Phiên smoke tự động trước đây đã hủy; việc kiểm chứng noteb
 
 Kaggle interactive được kiểm tra ngày16/10/2026 dùng Python3.13.15. Hai cell tùy chọn của notebook07 cài Python3.11/dependency/CUDA Torch ở `/tmp` rồi dùng `execve` thay chính kernel, giữ file kết nối Jupyter. Cờ mặc định tắt; sau setup và chuyển cần chạy lại từ cấu hình. Việc chuyển đã được kiểm tra bằng một Jupyter kernel local thực và trên Kaggle: Python3.11.17, MediaPipe0.10.21, Torch2.11.0+cu128, TeslaT4, cùng PID50. Không chạy train qua script con.
 
-Tìm Input dùng `os.walk` và bỏ qua cây `images` thay vì rglob toàn bộ ảnh. Trên Kaggle đã xác nhận bước cũ chậm ở `find_asset`; cách mới tìm đủ manifest/detector/weights. Tiền xử lý thật trên144 ảnh smoke giữ89, loại55 trong8.4s, đủ sáu lớp mỗi split. Chi tiết phiên native: `docs/implementation/kaggle_interactive_run.json`.
+Tìm Input dùng `os.walk` và bỏ qua cây `images` thay vì rglob toàn bộ ảnh. Trên Kaggle đã xác nhận bước cũ chậm ở `find_asset`; cách mới tìm đủ manifest/detector/weights. Tiền xử lý thật trên144 ảnh smoke giữ89, loại55 trong8.4s, đủ sáu lớp mỗi split. Đây là ghi nhận lịch sử của phiên native; không phải bằng chứng full revision mới.

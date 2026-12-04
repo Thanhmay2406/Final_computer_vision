@@ -1,0 +1,7 @@
+workflow,environment,command_or_artifact,status,evidence,limitation
+baseline_tests,~/.venv,"~/.venv/bin/python -m pytest -q",EXECUTED_SUCCESSFULLY,137 passed after changes,2 fork deprecation warnings
+source_metric_recalculation,~/.venv,source_test_predictions.csv for seeds 42 43 44,EXECUTED_SUCCESSFULLY,tables/recalculated_source_metrics_by_seed.csv,test cohort is already opened
+saved_full_training,Kaggle run records,primary binary_run bundle,STATICALLY_VERIFIED,verified_full/full_verification.json,training not rerun in this pass
+Kaggle_auth,~/.venv kaggle CLI,kaggle kernels list --mine --page-size 1 --format json,EXECUTED_SUCCESSFULLY,kaggle_preflight.json,no quota query and no GPU job
+webcam_live,shared webcam profile,not run,NOT_EXECUTED,06_WEBCAM_BENCHMARK_REPORT.md,no new camera capture
+runtime_equivalence,paired development inputs,not run,NOT_EXECUTED,05_RUNTIME_COMPATIBILITY_REPORT.md,no landmark/prediction equivalence claim

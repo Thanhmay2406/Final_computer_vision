@@ -1,0 +1,49 @@
+{
+  "document": "reports/final/BaoCao_TGMT_da_chinh_sua.docx",
+  "backup": "reports/final/backups/BaoCao_TGMT_da_chinh_sua_before_source_eda_b27da0663369.docx",
+  "before_sha256": "b27da0663369e4fe685f5717249bdf6eb200f03b9970fd43414bb40c754756e7",
+  "after_sha256": "07e27e1197d2fee6bd7e6b675ea37dea9e541a35ab7c194759d3d91b6f84a898",
+  "edited_section": "3.4.3. Phân tích khám phá dữ liệu",
+  "outside_section_xml_unchanged": true,
+  "updated_figures": [
+    3,
+    4,
+    6
+  ],
+  "updated_captions": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "changed_zip_entries": [
+    "word/document.xml",
+    "word/media/image4.png",
+    "word/media/image5.png",
+    "word/media/image7.png"
+  ],
+  "initial_no_hand_count": 3747,
+  "source_count": 38687,
+  "source_split_counts": {
+    "train": 27080,
+    "validation": 5803,
+    "test": 5804
+  },
+  "render_review": "Reviewed 28 rendered pages; EDA figures and captions are readable and preserve aspect ratio.",
+  "rendered_page_count": 28,
+  "eda_rendered_pages": [
+    12,
+    13,
+    14
+  ],
+  "source_pca_components_for_95_percent": 7,
+  "source_pca_first_two_variance_percent": 76.32,
+  "verified_source_image_hashes": true,
+  "verified_no_hand_disjoint_from_manifest": true,
+  "zip_entries_changed_verified": [
+    "word/document.xml",
+    "word/media/image7.png",
+    "word/media/image5.png",
+    "word/media/image4.png"
+  ]
+}

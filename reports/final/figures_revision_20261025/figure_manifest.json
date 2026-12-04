@@ -1,0 +1,663 @@
+{
+  "created_at": "2026-10-28T06:24:10.529210+07:00",
+  "generator": "scripts/build_report_figures.py",
+  "source_manifest_sha256": "fdd5bf3d422c0fadf973cf5450bda649bdd243a647e800b62a62cc8c4a90dadf",
+  "derived_manifest_sha256": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+  "preprocessing_fingerprint": "35d0e951354d6e21f73e00f4d97ce237afb73f653eb2d5c275c5a6eafe3da3ce",
+  "source_images": 32547,
+  "accepted_images": 29778,
+  "camera_opened": false,
+  "model_training_run": false,
+  "inputs": {
+    "results_v2/revision_20261025/source_data/metadata/annotation_exclusions.csv": "8840283e55cba3e2390fd40b6ce911d1d8b9e7832f2e207f2cceef22a3544144",
+    "results_v2/revision_20261025/source_data/metadata/manifest.csv": "fdd5bf3d422c0fadf973cf5450bda649bdd243a647e800b62a62cc8c4a90dadf",
+    "results_v2/revision_20261025/source_data/metadata/cross_split_similarity.csv": "6876ca780163690c3fa1f2420cc758dfb76ab8e2160ef900097df5477995ccd9",
+    "results_v2/revision_20261025/source_data/metadata/similarity_exclusions.csv": "61b6a37209e02bd9141affeaa44b0226c50ff5772a4d6ba5f9d0059382ca3cd0",
+    "results_v2/revision_20261025/derived_data/metadata/manifest.csv": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+    "results_v2/revision_20261025/derived_data/metadata/rejections.csv": "d53363b8fb2a990bc3952273c6023b706ce4b25fc9c287f2289bcfa2acf4d83b",
+    "results_v2/revision_20261025/derived_data/metadata/preparation_report.json": "93af69f23ee2112902876d26b7096832cc5b197e51958fe9b14b02f0231ccbba",
+    "results_v2/revision_20261025/source_data/metadata/source_report.json": "5ce1adbb8fed4017ec89642ac120d06eaec36b794b3709e44f47013bb0b03120",
+    "reports/revision_20261025/eda/gallery_samples.csv": "0b98331fc8e3526f0d570e56f844002f5166daa9a7b2355ef708d82f2e922cb6",
+    "handgesture/data.py": "02ea8a50f393e5c7853f07447ddcec8072830c8e1e62918fe97c5bd490604235",
+    "handgesture/live.py": "148985d9d473fbb1c5e94b3d3fd21c2b2db574d4d007eb399604a03d26f5fa34",
+    "handgesture/preprocessing.py": "6d8fbfb7fddcc61ba0405cf0677b3e44e269b5518c7916ee840672d5a0782968",
+    "handgesture/revision.py": "77e1c85d56ca8691a2e7487e7118733bc269fd47b045cd92fe6b1faf88310883",
+    "scripts/run_repair_training.py": "cbfdb870439c2795f8d6013ddb7507e15e353c64112c98e67d6e32d248a47a32",
+    "scripts/build_report_figures.py": "8397067d4244b8e0f90f8b6119afbe0301d26b525dae45aaa7fc5ac6bde69a99",
+    "results_v2/revision_20261025/source_data/train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg": "52fd676246eb8ec08260311ec190e379f58235b447021ac32a425d0a683ac7f7",
+    "results_v2/revision_20261025/derived_data/images/train/peace/566c8765b4cce445ad6626264efa6e0a80dc622b124b012bff03d1de3b61ca3a.png": "74b289f4705171d83ff3587976b13241b58b0eb35e246ee47a9fe44dcaf58026",
+    "reports/revision_20261025/eda/class_counts.csv": "6ebc123935312b3bfc486ae2bc11a6a0b3ef4a45dc3696b9aca56e86a904eba1",
+    "reports/revision_20261025/eda/split_counts.csv": "68607f30ef42b92ccfd7e0c56c365e8c45b041640b96603e074fe95d5c48d9fb",
+    "reports/revision_20261025/eda/bbox_area_coverage.csv": "b642341ccd74eff9d7d79e402e3b845e4974a99b9145ecb431aeb33b6ce2f019",
+    "results_v2/revision_20261025/source_data/train_val_fist/16b3353e-10dd-4157-86b2-1a4a124f7151.jpg": "e41863dec896c52b6c6d6e4dad0fd7c67248a2142dfb5fb0d8f5e957d70668a9",
+    "results_v2/revision_20261025/derived_data/images/train/fist/19965304cb65041b20244265278221dd1071e243df8b6424474d960ece731240.png": "a56c70604406666700687a58fa8e25e4564c7a227c362d1dd46a6a10481342e4",
+    "results_v2/revision_20261025/source_data/train_val_one/c93fbe51-fd0e-4e49-9e73-3768931febec.jpg": "5ecc2de34d211bf952bddbd027bc55605cce72fdc2a29dcfafb429e914db18a6",
+    "results_v2/revision_20261025/derived_data/images/train/one/0ce3dadadea879937bc42c54913df217ee530f0406e9e1765364009d25b9775e.png": "1f6906be7cc89b9a89a23b791b35f476b01e7e7fc6e88652976bb2859fdd3a37",
+    "results_v2/revision_20261025/source_data/train_val_three/040ad75b-196a-4ed2-8b71-074a33b5d6da.jpg": "544b7fc981b1fcd2a3359953a9cd2f9f80d0c74a27bb8fe7182b64e3fcf1ec2e",
+    "results_v2/revision_20261025/derived_data/images/train/three/5975ad10f0c70d7a5931fefea1a9782c81ad14b8d53cf28723e3bf38ce351561.png": "716c9c49f5539d2c4c3abd2550ea436c781e4b31c6c36d71a1361c79bb41a8db",
+    "results_v2/revision_20261025/source_data/train_val_four/160d66b8-2cf4-4cd2-9b8e-5eba6272f68c.jpg": "8f1fd838ea1acde0b78545582794ed9b86be0afd79bb799103405562aac483c5",
+    "results_v2/revision_20261025/derived_data/images/train/four/a0140bcf17b7a76e216796ad3787247b8a906d6ae27f30d4fd922bcac36b1adb.png": "b88d3938e20498c54cd7eeca008a6ffc8cffba9779d8e12e36ab3ac5c2596a63",
+    "results_v2/revision_20261025/source_data/train_val_palm/14e46955-2769-4301-a52a-7f271881c005.jpg": "def4d1bc56ef1ff91156df4d435f5c0b90f790cace4b939c5e54051d8ed7b848",
+    "results_v2/revision_20261025/derived_data/images/train/palm/c8e07a62481a399fb723bdf64bd650a6236abe0366524d2c0023ae9f713d549e.png": "d56494d94059b4197b72a9d208e46ff2af767848e225dc917de654e139cdc603",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-26-56.png": "27c123b0c162f7dd5ccb1956360e00f52180394d1a8a82b12e46c9b5e1272569",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-23-39.png": "a8e8df92eb5225b9c840447db1ffa8f1591e34c43d98a2730eec3713e1132ee8",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-24-15.png": "7f4e6a849a88716eb8ecc637896a51af6c3ed6aed4b2cfd303c7aa8472f8df25",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-24-37.png": "626cf09ed83ab4ff12bc1d3b618a51a112972e13fc0571f7797b191ba88fd61b",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-25-05.png": "0f63a838a1d04f48d286cd3229724bf773b799072cb1bc1e3aa51581c11d5c50",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-26-16.png": "9a0e10d5fb71c704d9b309c88134db0b6b932c2f8aa38d75ee87b9055f393ca3",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-28-19.png": "e64a2f69219d8071026a2c5911d240cb374d99d0471a4dd54b1e75f6f9f4fd7c",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-27-18.png": "ab1fc462baa15be80ec259627b1af20c2bdcc6d6e9caf48a09570f17e38f176a",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-27-57.png": "85a42441f76480056b3ee8eb2a1bd8d9afd7c06935be7cdf4e37989d726e5b88",
+    "reports/final/webcam/Screenshot From 2026-10-20 09-28-34.png": "4a8dc600fd92e02ac02bbf405af95e42af9d74e7e870a2e35af6caff3c5a52cc",
+    "scripts/build_current_overview.py": "9e06e46cc90630423b90e56bb7212691d4bba1544632b26ec5d48634f97ce823",
+    "results_v2/revision_20261025/training_input_verification.json": "e30f1428dc46e450be78b15a92cc0f7aef0ae32baa4717e22f96f5fcef88f8ba",
+    "handgesture/training.py": "2010d0f9ecb80017521f30983c30fa1d81645495ec01bcc906c176f47a27cad8",
+    "scripts/webcam_demo.py": "07d952938a5a4caf4ffaf19f4984111780d29f2e1b99187969f92b45f9d514db"
+  },
+  "outputs": {
+    "F01_quy_trinh.png": {
+      "sha256": "917232265b52950a78985b0bd5b4d34115e0d610387e7509b6e89dc9d995583b",
+      "bytes": 483953,
+      "pixels": [
+        1920,
+        2513
+      ]
+    },
+    "F01_quy_trinh.svg": {
+      "sha256": "66444b95f6eb56913e589df9fad5d82b419c6e098b60382435083d32cf950fb1",
+      "bytes": 17996
+    },
+    "F02_landmark_roi.png": {
+      "sha256": "0b02141e87eb8e9a6f1409f7e6bc8a1bbab788d01ec2c504ea3f4f84d9753271",
+      "bytes": 828386,
+      "pixels": [
+        2575,
+        1294
+      ]
+    },
+    "F02_landmark_roi.svg": {
+      "sha256": "112afaa38cff71a7c2c0da9cc9e45c07cff3cb71afe176850e679755059135cc",
+      "bytes": 839041
+    },
+    "F03a_phan_bo_anh.png": {
+      "sha256": "1a891b6c5010af85b482c739fecbf9dd1eb18abe286d55ca9b8d736bc52732fb",
+      "bytes": 143763,
+      "pixels": [
+        2524,
+        1248
+      ]
+    },
+    "F03a_phan_bo_anh.svg": {
+      "sha256": "3f6d273fcee86b334b90e9507cdf35dcf0a2019eb8f9b99f8e4d8dc6d7af1ffe",
+      "bytes": 19137
+    },
+    "F03b_coverage_nguoi.png": {
+      "sha256": "48008211d5339d7f703d1fc8c16a8c9ed4084f34422091ed6c665ffd13423192",
+      "bytes": 156227,
+      "pixels": [
+        2524,
+        1174
+      ]
+    },
+    "F03b_coverage_nguoi.svg": {
+      "sha256": "22e7043894af401f9b7dcc70ce4f571ebeb3af6b6e27ec05869b8979fba5479a",
+      "bytes": 26552
+    },
+    "F04a_anh_theo_nguoi.png": {
+      "sha256": "3fb4830837bdcc2bf1ae88b2a7b34881fc61594c50e7dafac790b91217cdc1d8",
+      "bytes": 81496,
+      "pixels": [
+        2254,
+        1114
+      ]
+    },
+    "F04a_anh_theo_nguoi.svg": {
+      "sha256": "8135017a1b44cbc9a54bb19cee540fb4276491a95994ea58d8d41b368ca13e2f",
+      "bytes": 10520
+    },
+    "F04b_ty_le_khung.png": {
+      "sha256": "5115e9a97878444d401bef166d38efe28c7d9988ff5592d8c65dd18b87be1e97",
+      "bytes": 54465,
+      "pixels": [
+        2254,
+        1114
+      ]
+    },
+    "F04b_ty_le_khung.svg": {
+      "sha256": "78cd26b8f28acd85ff20c72cf54400eeecc7eb2b90d8d24570b347186e4a290b",
+      "bytes": 14989
+    },
+    "F04c_coverage_dien_tich.png": {
+      "sha256": "85393806df26d31cf402f15d6d536847773aed64a05dbbf9973c934e0554880d",
+      "bytes": 137411,
+      "pixels": [
+        2254,
+        1174
+      ]
+    },
+    "F04c_coverage_dien_tich.svg": {
+      "sha256": "20d57b9d276fcce3aebb98351900c788b0ff7e3897e1f022325065ca999d2c4d",
+      "bytes": 10644
+    },
+    "F05a_nguon_roi.png": {
+      "sha256": "7c59a601086eadb114a39ba006561cb1a42eaea65d7352134ad4af0b66513347",
+      "bytes": 1898686,
+      "pixels": [
+        1806,
+        2794
+      ]
+    },
+    "F05a_nguon_roi.svg": {
+      "sha256": "779d9130802703cbbbb6f5a3fd540f78d5a369d06613f57a98f98f9e3800e940",
+      "bytes": 2249419
+    },
+    "F05b_nguon_roi.png": {
+      "sha256": "ef58a978596530b3b2401d722c86c45dd83e1d07d5ab9f6e2ae99850b8365444",
+      "bytes": 1780001,
+      "pixels": [
+        2019,
+        2794
+      ]
+    },
+    "F05b_nguon_roi.svg": {
+      "sha256": "c02ae7f3a3402f13d0691be0c6d35ca7c299f2900c2ec0feeac8ec01771a00d2",
+      "bytes": 2145637
+    },
+    "F06_so_dem.png": {
+      "sha256": "6d1d8320d072ad5d7554232c77e21ff953f588fc213c7e06624cf75b351a7c79",
+      "bytes": 2065504,
+      "pixels": [
+        1352,
+        1889
+      ]
+    },
+    "F07_keo_bua_bao.png": {
+      "sha256": "fff363ab0ea779b390c175318ed9d7d83dad1f18849852916d3cf717a4dd4a9b",
+      "bytes": 1401890,
+      "pixels": [
+        1352,
+        1337
+      ]
+    },
+    "webcam_panels/F06_01.png": {
+      "sha256": "87b3e9c5810b5863381fe28675f31d4bfcc42fbbd7381db88d7733e9d1cc3776",
+      "bytes": 342332,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F06_02.png": {
+      "sha256": "fb58f58beebad567538a31da15190191e2cd6775f8320b9005420bba9c33308c",
+      "bytes": 339551,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F06_03.png": {
+      "sha256": "79e688c65fe43ff34e52b1dd41f32a67da9d1394b2db9b9366dfcefc17de1444",
+      "bytes": 341286,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F06_04.png": {
+      "sha256": "40bb534e687dcfcda3848c6e1c099b0e12a59336e643817b98259d7019dae815",
+      "bytes": 338726,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F06_05.png": {
+      "sha256": "1c1d64a002d085fe36ab2a94a105b969388de64b4b9fd2fe3870f5785319bdec",
+      "bytes": 338949,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F06_06.png": {
+      "sha256": "5bb484c8c82d888e4f988ae7c3268cc9a74f276f0ace61f1b9c2071d849f51b8",
+      "bytes": 326557,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F07_01.png": {
+      "sha256": "fce4dac3ed827916610d7d94f1a3c18c830b1bdcb75a54549208bd315fdaa667",
+      "bytes": 344469,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F07_02.png": {
+      "sha256": "428d421e68040dc114760590abf31e699c11b6deee441d45133df047cc70e3cd",
+      "bytes": 341618,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F07_03.png": {
+      "sha256": "00b27526aea070edbe22760281bf354cb5bf4b39597716e62814bde6bc4eb1ee",
+      "bytes": 317095,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "webcam_panels/F07_04.png": {
+      "sha256": "5fc617e8378805d7bad5e666708267139c990f1f7c648e0ef1d435ac0b7421be",
+      "bytes": 357309,
+      "pixels": [
+        640,
+        480
+      ]
+    },
+    "F01_quy_trinh_hien_tai.png": {
+      "sha256": "8f51aeb02bb43a1ace38a2cc03b8c8793af78a4a0a2be4f0722893d948fb2aa2",
+      "bytes": 412214,
+      "pixels": [
+        2532,
+        3056
+      ]
+    },
+    "F01_quy_trinh_hien_tai.svg": {
+      "sha256": "9e3b59e0d8d68f53afdc4bf4ddba896769bbc12807d614c431e587b543f7ad1e",
+      "bytes": 22040
+    },
+    "F01_quy_trinh_hien_tai_source.json": {
+      "sha256": "91116fc9bd9a3372a9805b21dc735100d1483a173d24e18ed5769a59d5fc13cd",
+      "bytes": 1611
+    }
+  },
+  "figures": [
+    {
+      "id": "F01",
+      "caption": "Quy trình ngoại tuyến và suy luận camera theo mã hiện tại; số mẫu classifier lấy từ manifest hợp lệ. Tiêu đề và ghi chú diễn giải nằm trong báo cáo, không đặt trong ảnh.",
+      "files": [
+        "F01_quy_trinh_hien_tai.png",
+        "F01_quy_trinh_hien_tai.svg"
+      ],
+      "sources": [
+        "scripts/build_current_overview.py",
+        "results_v2/revision_20261025/derived_data/metadata/manifest.csv",
+        "results_v2/revision_20261025/derived_data/metadata/preparation_report.json",
+        "results_v2/revision_20261025/training_input_verification.json",
+        "handgesture/training.py",
+        "scripts/run_repair_training.py",
+        "scripts/webcam_demo.py",
+        "handgesture/live.py"
+      ],
+      "kind": "design",
+      "generator": "scripts/build_current_overview.py",
+      "source_record": "F01_quy_trinh_hien_tai_source.json",
+      "classifier_total": 29778,
+      "classifier_counts": {
+        "train": 20442,
+        "test": 4715,
+        "validation": 4621
+      },
+      "superseded_files": [
+        "F01_quy_trinh.png",
+        "F01_quy_trinh.svg"
+      ],
+      "title_in_image": false,
+      "external_footnotes_in_image": false
+    },
+    {
+      "id": "F02",
+      "caption": "Một mẫu peace thuộc train: ảnh nguồn với hộp ROI, phép chiếu x/y của 21 landmark chuẩn hóa và ROI. Không phải landmark thô chồng lên ảnh; z vẫn thuộc vector 63 chiều.",
+      "files": [
+        "F02_landmark_roi.png",
+        "F02_landmark_roi.svg"
+      ],
+      "sources": [
+        "results_v2/revision_20261025/source_data/train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg",
+        "results_v2/revision_20261025/derived_data/images/train/peace/566c8765b4cce445ad6626264efa6e0a80dc622b124b012bff03d1de3b61ca3a.png"
+      ],
+      "sample_ids": [
+        "train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg"
+      ],
+      "split": "train",
+      "raw_landmark_overlay": false
+    },
+    {
+      "id": "F03",
+      "caption": "Phân bố ảnh, tỷ lệ tạo đầu vào hợp lệ và số người. Ba tập không giao user_id trong phiên này; coverage không phải Accuracy, không bảo đảm test chưa từng được dự án quan sát.",
+      "files": [
+        "F03a_phan_bo_anh.png",
+        "F03a_phan_bo_anh.svg",
+        "F03b_coverage_nguoi.png",
+        "F03b_coverage_nguoi.svg"
+      ],
+      "sources": [
+        "results_v2/revision_20261025/source_data/metadata/manifest.csv",
+        "results_v2/revision_20261025/derived_data/metadata/manifest.csv"
+      ]
+    },
+    {
+      "id": "F04",
+      "caption": "Đặc điểm ảnh nguồn và coverage. Bbox diện tích lấy từ annotation, khác ROI landmark; quan hệ thống kê này chưa chứng minh nguyên nhân thất bại.",
+      "files": [
+        "F04a_anh_theo_nguoi.png",
+        "F04a_anh_theo_nguoi.svg",
+        "F04b_ty_le_khung.png",
+        "F04b_ty_le_khung.svg",
+        "F04c_coverage_dien_tich.png",
+        "F04c_coverage_dien_tich.svg"
+      ],
+      "sources": [
+        "results_v2/revision_20261025/source_data/metadata/manifest.csv",
+        "results_v2/revision_20261025/derived_data/metadata/manifest.csv"
+      ]
+    },
+    {
+      "id": "F05",
+      "caption": "Sáu mẫu train được giữ nguyên từ gallery đã khóa; ảnh nguồn và ROI cùng ID. Khung cam là ROI landmark; ánh xạ lớp phục vụ số 0–5 và ba cử chỉ RPS.",
+      "files": [
+        "F05a_nguon_roi.png",
+        "F05a_nguon_roi.svg",
+        "F05b_nguon_roi.png",
+        "F05b_nguon_roi.svg"
+      ],
+      "sources": [
+        "results_v2/revision_20261025/source_data/train_val_fist/16b3353e-10dd-4157-86b2-1a4a124f7151.jpg",
+        "results_v2/revision_20261025/derived_data/images/train/fist/19965304cb65041b20244265278221dd1071e243df8b6424474d960ece731240.png",
+        "results_v2/revision_20261025/source_data/train_val_one/c93fbe51-fd0e-4e49-9e73-3768931febec.jpg",
+        "results_v2/revision_20261025/derived_data/images/train/one/0ce3dadadea879937bc42c54913df217ee530f0406e9e1765364009d25b9775e.png",
+        "results_v2/revision_20261025/source_data/train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg",
+        "results_v2/revision_20261025/derived_data/images/train/peace/566c8765b4cce445ad6626264efa6e0a80dc622b124b012bff03d1de3b61ca3a.png",
+        "results_v2/revision_20261025/source_data/train_val_three/040ad75b-196a-4ed2-8b71-074a33b5d6da.jpg",
+        "results_v2/revision_20261025/derived_data/images/train/three/5975ad10f0c70d7a5931fefea1a9782c81ad14b8d53cf28723e3bf38ce351561.png",
+        "results_v2/revision_20261025/source_data/train_val_four/160d66b8-2cf4-4cd2-9b8e-5eba6272f68c.jpg",
+        "results_v2/revision_20261025/derived_data/images/train/four/a0140bcf17b7a76e216796ad3787247b8a906d6ae27f30d4fd922bcac36b1adb.png",
+        "results_v2/revision_20261025/source_data/train_val_palm/14e46955-2769-4301-a52a-7f271881c005.jpg",
+        "results_v2/revision_20261025/derived_data/images/train/palm/c8e07a62481a399fb723bdf64bd650a6236abe0366524d2c0023ae9f713d549e.png"
+      ],
+      "sample_ids": [
+        "train_val_fist/16b3353e-10dd-4157-86b2-1a4a124f7151.jpg",
+        "train_val_one/c93fbe51-fd0e-4e49-9e73-3768931febec.jpg",
+        "train_val_peace/761b2d18-ca44-4af1-b47f-39f3bc71c7ac.jpg",
+        "train_val_three/040ad75b-196a-4ed2-8b71-074a33b5d6da.jpg",
+        "train_val_four/160d66b8-2cf4-4cd2-9b8e-5eba6272f68c.jpg",
+        "train_val_palm/14e46955-2769-4301-a52a-7f271881c005.jpg"
+      ],
+      "split": "train",
+      "selection": "existing gallery; no test-based selection"
+    },
+    {
+      "id": "F06",
+      "caption": "Giao diện số đếm · 0–5. Các ảnh lịch sử mang mốc 20/10/2026 trong tên file; chưa xác định đầy đủ checkpoint/runtime, không đại diện chất lượng model mới.",
+      "files": [
+        "F06_so_dem.png"
+      ],
+      "sources": [
+        "reports/final/webcam/Screenshot From 2026-10-20 09-26-56.png",
+        "reports/final/webcam/Screenshot From 2026-10-20 09-23-39.png",
+        "reports/final/webcam/Screenshot From 2026-10-20 09-24-15.png",
+        "reports/final/webcam/Screenshot From 2026-10-20 09-24-37.png",
+        "reports/final/webcam/Screenshot From 2026-10-20 09-25-05.png",
+        "reports/final/webcam/Screenshot From 2026-10-20 09-26-16.png"
+      ],
+      "kind": "historical_ui",
+      "layouts": [
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-26-56.png",
+          "label": "0",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F06_01.png",
+          "destination_box": [
+            24,
+            183,
+            664,
+            663
+          ]
+        },
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-23-39.png",
+          "label": "1",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F06_02.png",
+          "destination_box": [
+            688,
+            183,
+            1328,
+            663
+          ]
+        },
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-24-15.png",
+          "label": "2",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F06_03.png",
+          "destination_box": [
+            24,
+            735,
+            664,
+            1215
+          ]
+        },
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-24-37.png",
+          "label": "3",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F06_04.png",
+          "destination_box": [
+            688,
+            735,
+            1328,
+            1215
+          ]
+        },
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-25-05.png",
+          "label": "4",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F06_05.png",
+          "destination_box": [
+            24,
+            1287,
+            664,
+            1767
+          ]
+        },
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-26-16.png",
+          "label": "5",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F06_06.png",
+          "destination_box": [
+            688,
+            1287,
+            1328,
+            1767
+          ]
+        }
+      ],
+      "companion_panels": [
+        "webcam_panels/F06_01.png",
+        "webcam_panels/F06_02.png",
+        "webcam_panels/F06_03.png",
+        "webcam_panels/F06_04.png",
+        "webcam_panels/F06_05.png",
+        "webcam_panels/F06_06.png"
+      ],
+      "checkpoint": null,
+      "runtime": null,
+      "timestamp_basis": "source filenames only",
+      "screenshot_pixels_modified": false,
+      "crop_scope": "window chrome removed; camera area including all overlays retained"
+    },
+    {
+      "id": "F07",
+      "caption": "Giao diện kéo–búa–bao. Các ảnh lịch sử mang mốc 20/10/2026 trong tên file; chưa xác định đầy đủ checkpoint/runtime, không đại diện chất lượng model mới.",
+      "files": [
+        "F07_keo_bua_bao.png"
+      ],
+      "sources": [
+        "reports/final/webcam/Screenshot From 2026-10-20 09-28-19.png",
+        "reports/final/webcam/Screenshot From 2026-10-20 09-27-18.png",
+        "reports/final/webcam/Screenshot From 2026-10-20 09-27-57.png",
+        "reports/final/webcam/Screenshot From 2026-10-20 09-28-34.png"
+      ],
+      "kind": "historical_ui",
+      "layouts": [
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-28-19.png",
+          "label": "Kéo",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F07_01.png",
+          "destination_box": [
+            24,
+            183,
+            664,
+            663
+          ]
+        },
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-27-18.png",
+          "label": "Búa",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F07_02.png",
+          "destination_box": [
+            688,
+            183,
+            1328,
+            663
+          ]
+        },
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-27-57.png",
+          "label": "Bao",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F07_03.png",
+          "destination_box": [
+            24,
+            735,
+            664,
+            1215
+          ]
+        },
+        {
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-28-34.png",
+          "label": "Ngoài bộ cử chỉ",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "panel": "webcam_panels/F07_04.png",
+          "destination_box": [
+            688,
+            735,
+            1328,
+            1215
+          ]
+        }
+      ],
+      "companion_panels": [
+        "webcam_panels/F07_01.png",
+        "webcam_panels/F07_02.png",
+        "webcam_panels/F07_03.png",
+        "webcam_panels/F07_04.png"
+      ],
+      "checkpoint": null,
+      "runtime": null,
+      "timestamp_basis": "source filenames only",
+      "screenshot_pixels_modified": false,
+      "crop_scope": "window chrome removed; camera area including all overlays retained"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "F08",
+      "reason": "No no_hand/uncertain collection requested; out-of-RPS illustration included in F07"
+    }
+  ],
+  "pending": [
+    {
+      "id": "F09",
+      "status": "pending_verified_full_artifacts",
+      "reason": "Full quality metrics and source predictions not verified"
+    },
+    {
+      "id": "F10",
+      "status": "pending_verified_full_artifacts",
+      "reason": "Full histories and selected CNN not verified"
+    },
+    {
+      "id": "F11",
+      "status": "pending_verified_full_artifacts",
+      "reason": "Full seed-42 final predictions not verified"
+    },
+    {
+      "id": "F12",
+      "status": "pending_verified_full_artifacts",
+      "reason": "New CPU benchmark with both timing scopes not verified"
+    }
+  ],
+  "kaggle_observation": {
+    "kernel": "thanhmay2406/gesture-grouped-three-seed-20261025",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "observed_date": "2026-10-28",
+    "scope": "Read-only observation during preceding plan; generator makes no network requests"
+  },
+  "limitations": [
+    "Historical screenshots have no verified model/runtime identity",
+    "No training, benchmark, camera capture or DOCX rendering performed",
+    "Dataset sample images retain source license requirements; generated files do not grant redistribution rights"
+  ],
+  "updated_at": "2026-10-28T07:00:07.423570+07:00"
+}

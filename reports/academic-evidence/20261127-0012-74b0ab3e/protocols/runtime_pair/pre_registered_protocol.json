@@ -1,0 +1,39 @@
+{
+  "experiment_id": "runtime_pair_mediapipe_20261127",
+  "research_question": "Do MediaPipe 0.10.21 and 1.1.0 produce sufficiently similar detections and downstream predictions on identical development images using the locked detector and geometry?",
+  "selection_split": "validation only; no test samples",
+  "sample_design": "50 images per gesture class, selected deterministically with pandas sample(random_state=42) from validation source manifest; same ordered sample IDs in both runtimes",
+  "sample_count": 300,
+  "fixed_preprocessing": "detector SHA, confidence thresholds, padding, landmark mapping, normalization, ROI geometry and class mapping copied from locked derived-data report; supported MediaPipe runtime profiles differ by runtime version and their compatible interpreter/library environment, both recorded in execution artifacts",
+  "execution": "IMAGE mode, CPU delegate, one process per runtime, 20 warm-up images, one processing pass per image; no model or threshold tuning",
+  "acceptance_criteria": {
+    "binary_detection_agreement": ">= 0.98 across all paired images",
+    "coverage_absolute_difference": "<= 0.05",
+    "matched_landmark_mean_absolute_xy_delta": "<= 0.01 of source image width/height",
+    "matched_landmark_p95_absolute_xy_delta": "<= 0.03",
+    "prediction_agreement_each_model": ">= 0.98 for RF, MLP and MobileNet CNN",
+    "conditional_accuracy_absolute_delta_each_model": "<= 0.02",
+    "criteria_role": "predefined diagnostic gate; no runtime selection or test-set tuning"
+  },
+  "reporting": [
+    "detection agreement",
+    "coverage",
+    "landmark coordinate differences",
+    "ROI box differences",
+    "prediction agreement",
+    "confidence differences",
+    "conditional accuracy",
+    "source success",
+    "median/p95 processing latency"
+  ],
+  "limitations": [
+    "validation was used in model development and is not a final independent holdout",
+    "results apply to this selected static image sample, not webcam video",
+    "runtime compatibility does not establish external generalization"
+  ],
+  "observed_environment_profiles": {
+    "0.10.21": "isolated Python 3.11.17, NumPy 1.26.4, Pillow 11.1.0, OpenCV 4.11.0.86",
+    "1.1.0": "shared Python 3.14.10, NumPy 2.5.3, Pillow 12.3.0, OpenCV 5.0.0"
+  },
+  "latency_interpretation": "descriptive only; Python/NumPy/OpenCV profiles differ, so latency differences are not attributed solely to MediaPipe"
+}

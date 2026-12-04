@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-10-28T06:58:44.044653+07:00",
+  "sources": {
+    "scripts/build_current_overview.py": "9e06e46cc90630423b90e56bb7212691d4bba1544632b26ec5d48634f97ce823",
+    "results_v2/revision_20261025/derived_data/metadata/manifest.csv": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+    "results_v2/revision_20261025/derived_data/metadata/preparation_report.json": "93af69f23ee2112902876d26b7096832cc5b197e51958fe9b14b02f0231ccbba",
+    "results_v2/revision_20261025/training_input_verification.json": "e30f1428dc46e450be78b15a92cc0f7aef0ae32baa4717e22f96f5fcef88f8ba",
+    "handgesture/training.py": "2010d0f9ecb80017521f30983c30fa1d81645495ec01bcc906c176f47a27cad8",
+    "scripts/run_repair_training.py": "cbfdb870439c2795f8d6013ddb7507e15e353c64112c98e67d6e32d248a47a32",
+    "scripts/webcam_demo.py": "07d952938a5a4caf4ffaf19f4984111780d29f2e1b99187969f92b45f9d514db",
+    "handgesture/live.py": "148985d9d473fbb1c5e94b3d3fd21c2b2db574d4d007eb399604a03d26f5fa34"
+  },
+  "classifier_counts": {
+    "train": 20442,
+    "test": 4715,
+    "validation": 4621
+  },
+  "classifier_total": 29778,
+  "counts_scope": "Accepted classifier inputs, not total source images",
+  "title_in_image": false,
+  "external_footnotes_in_image": false,
+  "diagram_scope": "Implemented processing logic; not evidence of completed full training or new checkpoint deployment",
+  "outputs": {
+    "F01_quy_trinh_hien_tai.png": "8f51aeb02bb43a1ace38a2cc03b8c8793af78a4a0a2be4f0722893d948fb2aa2",
+    "F01_quy_trinh_hien_tai.svg": "9e3b59e0d8d68f53afdc4bf4ddba896769bbc12807d614c431e587b543f7ad1e"
+  }
+}

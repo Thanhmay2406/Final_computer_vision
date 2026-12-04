@@ -122,54 +122,6 @@ def test_model_outputs_share_tables_and_all_report_links_exist(tmp_path):
         assert Image.open(folder/'confusion_matrix.png').size == (1560, 650)
 
 
-def test_local_normalization_archives_once_and_is_repeatable(tmp_path):
-    normalize = module('normalize_results')
-    root, data = tmp_path/'results', tmp_path/'data'
-    for name in ['rf', 'mlp', 'cnn']:
-        folder = root/name if name != 'cnn' else root/'cnn/hand_gesture/cnn_tuned'
-        fixture_result(folder, name, data)
-    (root/'cnn/report.md').write_text('original tuning report')
-    (root/'cnn/run_status.json').write_text('{"status":"COMPLETE"}')
-    (root/'cnn/session.log').write_text('original execution log')
-    original_cnn = tree_hashes(root/'cnn')
-    protected = {name: {f: support().file_sha256((root/name if name != 'cnn' else root/'cnn/hand_gesture/cnn_tuned')/f)
-                        for f in [*support().MODEL_ARTIFACTS[name], 'metrics.json', 'test_predictions.csv']}
-                 for name in ['rf', 'mlp', 'cnn']}
-    normalize.normalize_results(root, data)
-    archive = root/'archive/cnn_tuned_20261015'
-    assert tree_hashes(archive) == original_cnn
-    assert not (root/'cnn/hand_gesture').exists()
-    for name, hashes in protected.items():
-        assert hashes == {f: support().file_sha256(root/name/f) for f in hashes}
-        assert list(pd.read_csv(root/name/'history.csv').columns) == HISTORY_COLUMNS
-    comparison = pd.read_csv(root/'comparison/comparison.csv')
-    assert comparison.model.tolist() == ['rf', 'mlp', 'cnn']
-    assert comparison.accuracy.tolist() == [.5] * 3
-    assert not any('latency' in c or 'fps' in c for c in comparison.columns)
-    assert (root/'comparison/report.md').is_file()
-    stable = tree_hashes(root)
-    normalize.normalize_results(root, data)
-    assert tree_hashes(root) == stable
-    assert list((root/'archive').iterdir()) == [archive]
-    assert support().find_result_dirs(search_root=root) == {n: root/n for n in ['rf', 'mlp', 'cnn']}
-
-
-def test_normalization_rejects_bad_metrics_before_any_write(tmp_path):
-    normalize = module('normalize_results')
-    root, data = tmp_path/'results', tmp_path/'data'
-    for name in ['rf', 'mlp', 'cnn']:
-        folder = root/name if name != 'cnn' else root/'cnn/hand_gesture/cnn_tuned'
-        fixture_result(folder, name, data)
-    path = root/'mlp/metrics.json'
-    metrics = json.loads(path.read_text())
-    metrics['accuracy'] = .99
-    path.write_text(json.dumps(metrics))
-    before = tree_hashes(root)
-    with pytest.raises(ValueError, match='accuracy'):
-        normalize.normalize_results(root, data)
-    assert tree_hashes(root) == before
-
-
 def test_comparison_legacy_inputs_link_existing_artifacts_only(tmp_path):
     mod = support()
     for name in ['rf', 'mlp', 'cnn']:

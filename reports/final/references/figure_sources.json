@@ -1,0 +1,67 @@
+[
+  {
+    "number": 1,
+    "file": "reports/final/img/quy_trinh_tong_the.png",
+    "caption": "Quy trình tổng thể của hệ thống: huấn luyện–đánh giá offline và suy luận webcam."
+  },
+  {
+    "number": 2,
+    "file": "reports/final/img/eda_16_paired_source_roi.png",
+    "caption": "Ví dụ ghép cặp ảnh nguồn và ROI v2 theo cùng sample_id, một ảnh train hợp lệ/lớp."
+  },
+  {
+    "number": 3,
+    "file": "reports/final/img/eda_12_split_distribution.png",
+    "caption": "Hình 3. Phân bố sáu lớp theo tập huấn luyện, validation và test của bộ dữ liệu nguồn data/."
+  },
+  {
+    "number": 4,
+    "file": "reports/final/img/eda_02_initial_no_hand.png",
+    "caption": "Hình 4. Số bản ghi trích xuất thành công và tỷ lệ không phát hiện tay ban đầu theo lớp."
+  },
+  {
+    "number": 5,
+    "file": "reports/final/img/eda_05_image_quality.png",
+    "caption": "Hình 5. Phân bố tỷ lệ rộng/cao, độ sáng, tương phản và độ sắc nét trên mẫu 200 ảnh nguồn/lớp."
+  },
+  {
+    "number": 6,
+    "file": "reports/final/img/eda_10_source_pca.png",
+    "caption": "Hình 6. PCA landmark nguồn: fit trên toàn bộ vector hợp lệ, scatter tối đa 1.000 điểm/lớp, seed 42."
+  },
+  {
+    "number": 7,
+    "file": "reports/final/img/report_mlp_history.png",
+    "caption": "Diễn biến huấn luyện MLP. Nguồn: history.csv của phiên full manual_002."
+  },
+  {
+    "number": 8,
+    "file": "reports/final/img/report_cnn_history.png",
+    "caption": "Diễn biến huấn luyện MobileNetV3-Small và learning rate hai pha. Nguồn: history.csv."
+  },
+  {
+    "number": 9,
+    "file": "reports/final/img/07_interactive_workflow_cell_35_output_29.png",
+    "caption": "So sánh validation/test và F1 từng lớp của RF, MLP, CNN. CNN là MobileNetV3-Small."
+  },
+  {
+    "number": 10,
+    "file": "reports/final/img/07_interactive_workflow_cell_35_output_40.png",
+    "caption": "Ma trận nhầm lẫn của MobileNetV3-Small: số lượng và tỷ lệ theo nhãn thật."
+  },
+  {
+    "number": 11,
+    "file": "reports/final/img/07_interactive_workflow_cell_35_output_34.png",
+    "caption": "Ma trận nhầm lẫn của RF trên tập test được giữ."
+  },
+  {
+    "number": 12,
+    "file": "reports/final/img/07_interactive_workflow_cell_35_output_37.png",
+    "caption": "Ma trận nhầm lẫn của MLP trên tập test được giữ."
+  },
+  {
+    "number": 13,
+    "file": "reports/final/img/07_interactive_workflow_cell_35_output_41.png",
+    "caption": "Gallery một số ảnh CNN dự đoán sai; nhãn thật và dự đoán được ghi trên ảnh."
+  }
+]

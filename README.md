@@ -2,32 +2,38 @@
 
 So sánh **landmark + Random Forest**, **landmark + MLP** và **ảnh RGB + CNN** cho sáu cử chỉ tay tĩnh. Repo cung cấp source, notebook Kaggle, checkpoint full qua GitHub Release và số liệu đã đo để nhóm chạy webcam, phân tích kết quả và viết báo cáo.
 
-- **Chạy webcam:** không cần tải dataset, không cần tài khoản Kaggle, suy luận trên CPU.
-- **Viết báo cáo:** xem [số liệu manual_002](reports/manual_002/README.md) và [báo cáo thực nghiệm](docs/reports/full_manual_002.md).
-- **Train/thực nghiệm lại:** dùng [notebook Kaggle chính](notebooks/kaggle_v2/07_interactive_workflow.ipynb) và [protocol v2](docs/pipeline_v2.md).
+- **Thực nghiệm chính:** [giao thức revision_20261025](docs/Giao_Thuc_Thuc_Nghiem_Sua_Chua.md), chia tập theo người, ba seed và chọn CNN bằng validation.
+- **EDA mới:** [thống kê revision_20261025](reports/revision_20261025/eda/README.md).
+- **Chạy webcam:** tiếp tục dùng bộ model `manual_002` đã kiểm chứng, không cần dataset hoặc tài khoản Kaggle.
+- **Báo cáo hiện tại:** [số liệu manual_002](reports/manual_002/README.md) và [báo cáo thực nghiệm](docs/reports/full_manual_002.md) là kết quả phiên cũ. DOCX trong `reports/final/` chưa thay bằng kết quả revision mới.
 
-## 1. Clone và cài môi trường
+Theo hồ sơ local, kết quả full của revision mới **chưa được xác minh**. Không dùng chỉ số smoke làm kết quả chất lượng và không trộn số liệu hai phiên.
 
-Môi trường đã kiểm thử: **Python 3.11, Linux, CPU**, sklearn 1.6.1 và Torch/Torchvision trong requirements. Chỉ dùng phiên bản Python này để tránh lệch MediaPipe/joblib. Windows có lệnh cài dưới đây nhưng chưa được kiểm thử thực tế trong nhóm; cần môi trường desktop để mở cửa sổ OpenCV.
+## 1. Dùng môi trường chung `~/.venv`
+
+Workspace này dùng môi trường đã có tại `~/.venv`, hiện là **Python 3.14.8, MediaPipe 1.1.0**. Kích hoạt từ terminal trước khi chạy lệnh trong repo:
 
 ```bash
-git clone https://github.com/Thanhmay2406/Final_computer_vision.git
-cd Final_computer_vision
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements/local.txt
-python -m pip install -r requirements/local-torch.txt
+source ~/.venv/bin/activate
+python --version
 ```
 
-Trên Windows PowerShell, sau khi clone/cd:
+Hoặc gọi trực tiếp `~/.venv/bin/python scripts/<tên>.py` từ thư mục gốc dự án. Trong IDE, chọn interpreter `~/.venv/bin/python` (đường dẫn tuyệt đối trên máy này: `/home/dangthanhmay/.venv/bin/python`). Không cần tạo môi trường local hoặc cài lại dependency cho thiết lập này.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements/local.txt
-.\.venv\Scripts\python.exe -m pip install -r requirements/local-torch.txt
+**Runtime webcam riêng:** dùng `--runtime-profile shared-python314` để chạy với Python 3.14, MediaPipe 1.1.0 và scikit-learn 1.9.1. Profile `checkpoint` mặc định vẫn yêu cầu phiên bản detector lúc huấn luyện. Checkpoint/fingerprint huấn luyện không bị sửa; phiên webcam ghi riêng fingerprint thực thi và phiên bản thư viện.
+
+Detector VIDEO đã khởi tạo, xử lý ảnh không có tay và sáu ảnh train đại diện; cả ba predictor đã tải và suy luận được trên CPU. Đây là kiểm tra vận hành, không chứng minh tái lập Accuracy cũ. Camera 0 đã chạy đủ 300 frame/model ở 640×480, khoảng 16,6 FPS; m/q/Esc đã kiểm tra trên cửa sổ thật. Các lượt khác đầu vào, MLP/CNN không có tay trong lượt đo nên đây không phải benchmark chất lượng hoặc hiệu năng classifier. Xem [biên bản runtime webcam](docs/webcam_runtime_20261027.md). Đóng ứng dụng khác đang dùng camera trước khi chạy.
+
+Môi trường hiện tại đã đủ thư viện; không cài thêm hoặc nâng dependency trong lần sửa này. Khi cần dựng lại phần chạy webcam, dùng bộ dependency riêng:
+
+```bash
+~/.venv/bin/python -m pip install -r requirements/webcam.txt
+~/.venv/bin/python -m pip install -r requirements/webcam-torch.txt
 ```
 
-Trong các lệnh tiếp theo, dùng `python` của môi trường vừa tạo. Với PowerShell, thay `python` bằng `.\.venv\Scripts\python.exe` nếu chưa kích hoạt venv. Tránh cài thêm `opencv-python-headless`: demo cần cửa sổ hiển thị. File `requirements/tools.txt` chỉ dành cho Kaggle API, không cần để mở webcam.
+Torch/Torchvision bản CPU vẫn cần để suy luận MLP/CNN. Bộ webcam không bao gồm Kaggle API, Jupyter, pytest hoặc CUDA. `requirements/local.txt` và `local-torch.txt` vẫn là môi trường tái lập huấn luyện lịch sử Python 3.11; không dùng để cài đè runtime Python 3.14 này.
+
+CLI thiết lập `DISABLE_RTKIT=1` riêng cho tiến trình trước khi import MediaPipe để tránh PipeWire/PortAudio hạ giới hạn realtime xuống 0 trên máy này. Không cần thay cấu hình âm thanh hệ thống. Nếu đã import MediaPipe/sounddevice trong notebook trước đó, chạy CLI trong tiến trình Python mới.
 
 ## 2. Tải checkpoint full một lần
 
@@ -59,9 +65,21 @@ models/manual_002/
 
 ## 3. Chạy webcam
 
+Chạy từ gốc repo, đóng Camera/Snapshot hoặc ứng dụng đang giữ thiết bị. Với checkpoint tải từ Release, dùng:
+
 ```bash
-python scripts/webcam_demo.py --model mlp --mode count --checkpoint-dir models/manual_002 --camera 0 --width 640 --height 480
+python scripts/webcam_demo.py --runtime-profile shared-python314 --model mlp --mode count --checkpoint-dir models/manual_002 --camera 0 --width 640 --height 480
 ```
+
+Nếu đang dùng workspace thực nghiệm với `~/.venv` và checkpoint full tại `results_v2/kaggle_full_manual_002/experiment/final`, dùng lệnh sau trên Linux:
+
+```bash
+~/.venv/bin/python scripts/webcam_demo.py --runtime-profile shared-python314 --model mlp --mode count --checkpoint-dir results_v2/kaggle_full_manual_002/experiment/final --camera 0 --width 640 --height 480
+```
+
+Mặc định `--checkpoint-dir` trỏ tới bộ model local `results_v2/kaggle_full_manual_002/experiment/final`. Chỉ định rõ khi dùng bộ Release ở vị trí khác.
+
+`--checkpoint-dir` phải trỏ đến thư mục checkpoint thực tế: script không tự tải hoặc chuyển checkpoint sang `models/manual_002`. Với các lệnh thực nghiệm ở mục 4 và 6, cũng thay đường dẫn model và Python tương ứng nếu dùng workspace này.
 
 | Tùy chọn/thao tác | Ý nghĩa |
 |---|---|
@@ -76,6 +94,8 @@ Quy ước lớp: `fist=0/búa`, `one=1`, `peace=2/kéo`, `three=3`, `four=4`, `
 
 Confidence mặc định **0,7**; cửa sổ **7 frame**, cần **5 phiếu** cùng nhãn. Không có tay hiện `no_hand`; chưa đủ điều kiện hiện `uncertain`. Chỉ lật hình hiển thị, không lật đầu vào model. Ví dụ chọn MLP để chạy thử, chưa phải model triển khai được chốt.
 
+Trước khi mở camera, CLI kiểm tra detector trong tiến trình riêng và kiểm tra model/scaler. `protocol.json` ghi runtime, cấu hình huấn luyện gốc, cấu hình thực thi, kết quả preflight và kiểm tra tương thích sklearn. Khi lỗi, đọc trường `error`; không coi việc tải model thành công là phiên webcam đã hoàn tất.
+
 Công cụ **không lưu ảnh/video**. Mặc định lưu `frames.csv`, `summary.json`, `protocol.json` tại `results_v2/webcam/<thời-điểm>/`. CSV giữ `label` gốc và thêm `display_mode`, `display_label`; summary ghi chế độ đầu/cuối và số lần đổi. Nếu lỗi mở camera, đóng ứng dụng khác đang dùng camera và kiểm tra quyền truy cập thiết bị.
 
 ## 4. Thực nghiệm webcam có lưu số liệu
@@ -83,7 +103,7 @@ Công cụ **không lưu ảnh/video**. Mặc định lưu `frames.csv`, `summar
 Mỗi lần chạy chọn output-dir mới; không ghi đè lượt trước. Ví dụ 30 frame warm-up và 600 frame đo:
 
 ```bash
-python scripts/webcam_demo.py --model mlp --mode count --checkpoint-dir models/manual_002 --camera 0 --width 640 --height 480 --warmup 30 --frames 600 --output-dir results_v2/team/mlp-01
+python scripts/webcam_demo.py --runtime-profile shared-python314 --model mlp --mode count --checkpoint-dir models/manual_002 --camera 0 --width 640 --height 480 --warmup 30 --frames 600 --output-dir results_v2/team/mlp-01
 ```
 
 Chạy lại với RF/CNN và output-dir khác. Làm sáu cử chỉ, mất tay, đưa tay trở lại, đổi mode và thử q/Esc trong một lượt không giới hạn frame. Ghi rõ cử chỉ đúng/sai/không ổn định, ánh sáng/nền/người thực hiện. Xem [checklist nghiệm thu](docs/acceptance/webcam_protocol.md).
@@ -113,19 +133,25 @@ Các file nên dùng:
 
 Hiện chưa có benchmark cùng video, xác nhận đầy đủ sáu cử chỉ/phím thoát hoặc deployment cuối. MLP/CNN đạt mục tiêu Accuracy92% trên tập được giữ; RF chưa đạt. Không suy FPS từ nghịch đảo latency classifier, không so mức cải thiện trực tiếp với baseline khác preprocessing/tập đánh giá.
 
-## 6. Dataset, benchmark và train lại
+## 6. Dữ liệu và thực nghiệm revision_20261025
 
-Dataset ảnh/landmark lớn **không có trong Git hoặc gói webcam**. Người chỉ chạy webcam/viết báo cáo có thể dùng ngay các phần trên. Để chạy lại benchmark200 ảnh hoặc train, cần tự gắn/lấy dataset Kaggle đúng phiên; fingerprint giống nhau không thay thế manifest hash.
-
-Notebook [07_interactive_workflow.ipynb](notebooks/kaggle_v2/07_interactive_workflow.ipynb) chạy độc lập trên Kaggle. Gắn hai Input `thanhmay2406/hand-gesture` và `thanhmay2406/hand-gesture-v2-runtime-assets-20261015` nếu tài khoản có quyền truy cập. Notebook mặc định smoke; full dùng `SMOKE_TEST=False`, RUN_ID mới, test tắt cho tới khi chốt validation. Giữ NUM_WORKERS0, GPU và môi trường Python3.11/3.12. Hướng dẫn kernel và protocol tại [pipeline v2](docs/pipeline_v2.md).
-
-Khi đã có dataset dẫn xuất khớp model ở `data_v2/`, chạy benchmark vào thư mục mới:
+Phiên chính trong workspace là `results_v2/revision_20261025/`: `sources/` giữ archive đã xác minh, `source_data/` giữ ảnh và metadata nguồn, `padding/` giữ lựa chọn detector, `derived_data/` giữ đầu vào huấn luyện. Dữ liệu lớn không nằm trong Git; xem [giao thức](docs/Giao_Thuc_Thuc_Nghiem_Sua_Chua.md) để tái tạo đúng nguồn, hash và split.
 
 ```bash
-python scripts/benchmark_v2.py --results-root models/manual_002 --data-root data_v2 --output-dir results_v2/team/benchmark-01
+~/.venv/bin/python scripts/run_repair_training.py \
+  --data-root results_v2/revision_20261025/derived_data \
+  --source-manifest results_v2/revision_20261025/source_data/metadata/manifest.csv \
+  --results-root results_v2/revision_20261025/full_experiment \
+  --weights assets/pretrained/mobilenet_v3_small-047dcff4.pth --device cuda
 ```
 
-Thêm `--video /path/to/hand-video.mp4 --display` để đo cùng video cho ba model. Cần ít nhất330 frame:30 warm-up+300 đo. Chỉ chốt deployment sau benchmark đủ frame/có tay và đạt15FPS theo protocol. Công cụ không tự tạo/ghi video webcam.
+Lệnh mặc định chưa đánh giá test. Chỉ bật `--evaluate-test` sau khi khóa lựa chọn validation theo giao thức. Dùng thư mục phiên mới khi đổi cấu hình; không ghi đè output đã có.
+
+`scripts/submit_repair_experiment.py` tạo gói Kaggle; `scripts/fetch_repair_experiment.py` tải, kiểm chứng và đo CPU khi có kết quả full. Các thao tác này cần tài khoản và được chạy riêng, không thuộc thao tác dọn repo.
+
+Bộ notebook `notebooks/kaggle_v2/` vẫn hỗ trợ workflow v2 một seed; notebook `07_interactive_workflow.ipynb` chạy từng cell. Đây không phải giao thức sửa chữa ba seed; dùng các script `repair` cho revision hiện hành.
+
+Dataset `data_v2/` và bản archive local cũ đã được dọn. Không dùng dataset revision để benchmark model manual_002 vì khác manifest và preprocessing. Muốn đo lại classifier manual_002 phải khôi phục đúng dataset của phiên đó và truyền đường dẫn rõ ràng; chạy webcam không cần khôi phục dataset.
 
 ## 7. Source, kiểm thử và phạm vi public
 
@@ -135,7 +161,8 @@ scripts/               # CLI, notebook generator và Kaggle tools
 notebooks/kaggle_v2/    # notebook phân phối, output trống
 requirements/          # dependency local/Kaggle/tools
 docs/                  # protocol, phân tích và checklist
-reports/manual_002/    # số liệu/plot gọn để nhóm viết báo cáo
+reports/revision_20261025/ # EDA của phiên chính
+reports/manual_002/    # số liệu đối chiếu của bộ model webcam đang dùng
 artifacts/manual_002.json  # SHA-256 và thông tin gói checkpoint
 assets/mediapipe/      # detector dùng cho webcam
 ```
@@ -144,4 +171,4 @@ assets/mediapipe/      # detector dùng cho webcam
 python -m pytest -q
 ```
 
-Test không cần camera, GPU, mạng hoặc dataset tải ngoài. Để sinh lại notebook: `python scripts/build_kaggle_notebooks.py`, `python scripts/build_v2_notebooks.py`. Notebook đã thực thi chứa ảnh nguồn, gallery ảnh, baseline local, raw dataset, video và đề cương có thông tin sinh viên không được đưa lên phần public này. Checkpoint ở Release, các lượt thực nghiệm mới và venv được gitignore. [Bản đồ source](docs/source_map.md), [CLI](scripts/README.md), [notebook](notebooks/README.md).
+Test không cần camera, GPU, mạng hoặc dataset tải ngoài. Để sinh lại notebook v2: `python scripts/build_v2_notebooks.py` (sinh cả notebook tương tác). Notebook đã thực thi chứa ảnh nguồn, gallery ảnh, baseline local, raw dataset, video và đề cương có thông tin sinh viên không được đưa lên phần public này. Checkpoint ở Release, các lượt thực nghiệm mới và venv được gitignore. [Bản đồ source](docs/source_map.md), [CLI](scripts/README.md), [notebook](notebooks/README.md).

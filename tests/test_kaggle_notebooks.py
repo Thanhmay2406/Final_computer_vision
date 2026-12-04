@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import sys
 
-import nbformat
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -21,18 +20,6 @@ def support():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
-
-
-def test_notebooks_are_valid_and_run_without_project_imports():
-    for name in ['01_random_forest', '02_mlp', '03_cnn', '04_compare_models']:
-        path = ROOT / 'notebooks/kaggle' / (name + '.ipynb')
-        assert path.is_file(), f'Missing notebook: {name}'
-        nb = nbformat.read(path, as_version=4)
-        nbformat.validate(nb)
-        code = '\n'.join(c.source for c in nb.cells if c.cell_type == 'code')
-        compile(code, name, 'exec')
-        assert 'import kaggle_notebook_support' not in code
-        assert all(not c.outputs for c in nb.cells if c.cell_type == 'code')
 
 
 def test_smoke_sampling_keeps_original_splits_and_all_classes():
@@ -141,25 +128,6 @@ def test_fit_neural_logs_used_lr_and_restores_best_checkpoint(tmp_path, monkeypa
     for key, value in saved_states[2].items():
         assert torch.equal(restored.state_dict()[key], value)
         assert torch.equal(checkpoint[key], value)
-
-
-def test_cnn_tuned_notebook_config_and_mlp_defaults():
-    configs = {}
-    for name in ['02_mlp', '03_cnn']:
-        nb = nbformat.read(ROOT/'notebooks/kaggle'/f'{name}.ipynb', as_version=4)
-        config_cell = next(c for c in nb.cells if c.cell_type == 'code')
-        namespace = {}
-        exec(config_cell.source, namespace)
-        configs[name] = namespace
-    cnn, mlp = configs['03_cnn'], configs['02_mlp']
-    assert cnn['MAX_EPOCHS'] == 50 and cnn['PATIENCE'] == 12
-    assert cnn['RUN_NAME'] == 'cnn_tuned' and cnn['MODEL_NAME'] == 'cnn'
-    assert cnn['OPTIMIZER_CONFIG'] == {'lr': 3e-4, 'weight_decay': 1e-4}
-    assert cnn['SCHEDULER_CONFIG'] == {'mode': 'max', 'factor': .5, 'patience': 3,
-                                      'threshold': 1e-4, 'threshold_mode': 'abs', 'min_lr': 1e-6}
-    assert mlp['MAX_EPOCHS'] == 60 and mlp['PATIENCE'] == 8
-    assert mlp['OPTIMIZER_CONFIG'] == {'lr': 1e-3, 'weight_decay': 1e-4}
-    assert mlp['SCHEDULER_CONFIG'] is None
 
 
 def comparison_fixture(folder, model, ids=('a','b')):

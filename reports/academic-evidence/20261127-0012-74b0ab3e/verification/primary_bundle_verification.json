@@ -1,0 +1,95 @@
+{
+  "verified": true,
+  "independent_confusion_metric_checks": [
+    {
+      "seed": 42,
+      "model": "rf",
+      "correct": 4603,
+      "accuracy": 0.9762460233297985,
+      "macro_precision": 0.9758965742184297,
+      "macro_recall": 0.975379400158105,
+      "macro_f1": 0.9755626808985188
+    },
+    {
+      "seed": 42,
+      "model": "mlp",
+      "correct": 4634,
+      "accuracy": 0.9828207847295864,
+      "macro_precision": 0.9824411298077663,
+      "macro_recall": 0.9824371552684014,
+      "macro_f1": 0.9824321141934448
+    },
+    {
+      "seed": 42,
+      "model": "cnn",
+      "correct": 4621,
+      "accuracy": 0.9800636267232238,
+      "macro_precision": 0.97972019818836,
+      "macro_recall": 0.9796809002047756,
+      "macro_f1": 0.9796785159850775
+    },
+    {
+      "seed": 43,
+      "model": "rf",
+      "correct": 4599,
+      "accuracy": 0.9753976670201485,
+      "macro_precision": 0.9750614933873222,
+      "macro_recall": 0.9744649833066497,
+      "macro_f1": 0.9746851556300902
+    },
+    {
+      "seed": 43,
+      "model": "mlp",
+      "correct": 4630,
+      "accuracy": 0.9819724284199364,
+      "macro_precision": 0.9815903418734812,
+      "macro_recall": 0.981488686193814,
+      "macro_f1": 0.9815106850567897
+    },
+    {
+      "seed": 43,
+      "model": "cnn",
+      "correct": 4628,
+      "accuracy": 0.9815482502651114,
+      "macro_precision": 0.9811867871178679,
+      "macro_recall": 0.9810923785989942,
+      "macro_f1": 0.9811326439234614
+    },
+    {
+      "seed": 44,
+      "model": "rf",
+      "correct": 4606,
+      "accuracy": 0.976882290562036,
+      "macro_precision": 0.9764867768597663,
+      "macro_recall": 0.9760003470690748,
+      "macro_f1": 0.9761818275355738
+    },
+    {
+      "seed": 44,
+      "model": "mlp",
+      "correct": 4628,
+      "accuracy": 0.9815482502651114,
+      "macro_precision": 0.9813644583744158,
+      "macro_recall": 0.9810293892088165,
+      "macro_f1": 0.9811698140779147
+    },
+    {
+      "seed": 44,
+      "model": "cnn",
+      "correct": 4635,
+      "accuracy": 0.9830328738069989,
+      "macro_precision": 0.9827365632281954,
+      "macro_recall": 0.9827004749284991,
+      "macro_f1": 0.9827074989327165
+    }
+  ],
+  "selected_architecture": "mobilenet_v3_small",
+  "test_valid": 4715,
+  "test_source": 5367,
+  "benchmark_raw_rows": 1110,
+  "benchmark_summary_rows": 9,
+  "benchmark_inference_samples": 170,
+  "benchmark_source_samples": 200,
+  "bootstrap_people": 1115,
+  "bootstrap_draws": 2000
+}

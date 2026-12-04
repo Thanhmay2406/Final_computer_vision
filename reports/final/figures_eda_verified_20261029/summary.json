@@ -1,0 +1,16 @@
+{
+  "source_images": 32547,
+  "accepted_images": 29778,
+  "rejected_images": 2769,
+  "source_people": 7438,
+  "accepted_people": 7221,
+  "coverage_pct": 91.4923034381049,
+  "person_images_mean": 4.37577305727346,
+  "person_images_median": 1.0,
+  "person_images_max": 103,
+  "single_image_people": 3989,
+  "portrait_images": 25135,
+  "landscape_images": 6855,
+  "square_images": 557,
+  "histogram_omitted_images": 0
+}

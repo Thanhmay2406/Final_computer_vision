@@ -1,0 +1,15 @@
+{
+  "generated_at_utc": "2026-10-28T14:28:32.879552+00:00",
+  "ratios": "fractions in [0,1]; multiply by 100 for percent",
+  "source_manifest_sha256": "fdd5bf3d422c0fadf973cf5450bda649bdd243a647e800b62a62cc8c4a90dadf",
+  "derived_manifest_sha256": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+  "outputs": {
+    "test_metrics_all_seeds.csv": "4aca4efc9fc3575fc5b303cca61add537fb1a4425f69d05028abf5f5fd754c9f",
+    "benchmark_summary.csv": "0e61fcd2dcb5da331bd6539def098b080068b011dc3cc5428a6ba52e7d213ab6",
+    "training_runs.csv": "b2c4cb49311bb6b64560b0d27787cd4e8c4204cf5d31774c357f9d0870159c40",
+    "per_class_all_seeds.csv": "c16d12fb0cf1c782961b82b3c16b8348f8130160c5f74aaabc66280bbd34c336",
+    "bootstrap_seed42.csv": "d766655ba2b341e05d7b53cf7436c2081f80dd406ffdd50378d9fe09d37a0e3b",
+    "cnn_validation_candidates.csv": "fb9bc9487b01708b5fa89420e3a8a1bed166032203de442431c2e5165195307c",
+    "seed_summary.csv": "bd9b401b62cc463082b8c58641fd7bfc1d8c96045ee0b6f1efd028c5739b8141"
+  }
+}

@@ -30,3 +30,8 @@ kaggle.json
 *.pem
 *.key
 *.log
+
+# Tài liệu môn học và bản nộp (file lớn, có thông tin cá nhân)
+/docs/mon_hoc/
+/final-deliverables/*
+!/final-deliverables/Source_code/

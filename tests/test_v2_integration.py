@@ -14,6 +14,8 @@ from handgesture.data import prepare_dataset
 from handgesture.preprocessing import HandPreprocessor,PreprocessingConfig
 from handgesture.training import train_run,finalize,verify_outputs,regenerate_outputs
 from handgesture.models import GesturePredictor
+from handgesture.training import read_run
+from handgesture.revision import choose_cnn_across_seeds
 
 
 def fixture_dataset(tmp_path):
@@ -60,3 +62,26 @@ def test_train_finalize_reload_verify_and_tamper_detection(tmp_path):
     verify_outputs(final,data)
     path=final/'mlp/validation_predictions.csv';path.write_bytes(path.read_bytes()+b'\n')
     with pytest.raises(ValueError,match='hash'):verify_outputs(final,data)
+
+
+def test_multiseed_finalization_uses_the_same_globally_selected_cnn(tmp_path):
+    torch.set_num_threads(1);data=fixture_dataset(tmp_path)
+    weights=tmp_path/'fixture.pth';torch.save(mobilenet_v3_small(weights=None).state_dict(),weights)
+    records=[]
+    for seed in [42,43,44]:
+        root=tmp_path/str(seed)
+        for kind in ['rf','mlp']:
+            train_run(data,root/kind,kind,smoke=True,device='cpu',seed=seed,max_epochs=1)
+        for architecture in ['gap','spatial','mobilenet_v3_small']:
+            out=root/architecture
+            train_run(data,out,'cnn',architecture,weights,smoke=True,device='cpu',seed=seed,max_epochs=1)
+            records.append(read_run(out))
+    chosen=choose_cnn_across_seeds(records)['selected_architecture']
+    for seed in [42,43,44]:
+        root=tmp_path/str(seed)
+        final=root/'final'
+        finalize(data,root/'rf',root/'mlp',[root/a for a in ['gap','spatial','mobilenet_v3_small']],
+                 final,cnn_selection_records=records)
+        assert json.loads((final/'cnn/model_config.json').read_text())['architecture']==chosen
+        assert json.loads((final/'selection.json').read_text())['cross_seed_selection']['selected_architecture']==chosen
+        assert set(verify_outputs(final,data))=={'rf','mlp','cnn'}

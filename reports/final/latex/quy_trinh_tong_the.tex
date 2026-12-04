@@ -1,0 +1,116 @@
+% Compile with XeLaTeX or Tectonic. UTF-8 Vietnamese; editable TikZ source.
+\documentclass[tikz,border=4mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+\definecolor{ink}{HTML}{263746}
+\definecolor{lineblue}{HTML}{587994}
+\definecolor{bluefill}{HTML}{F1F6FA}
+\definecolor{greenfill}{HTML}{EDF5EF}
+\definecolor{muted}{HTML}{64717D}
+\definecolor{alert}{HTML}{A65044}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{9}{12}\selectfont,
+  box/.style={draw=lineblue,fill=white,rounded corners=2pt,
+    line width=.65pt,align=center,inner xsep=5pt,inner ysep=6pt},
+  wide/.style={box,text width=7.25cm,minimum height=1.0cm},
+  half/.style={box,text width=3.15cm,minimum height=1.4cm,
+    font=\sffamily\fontsize{8}{10}\selectfont},
+  online/.style={box,text width=3.95cm,minimum height=1.0cm},
+  result/.style={fill=greenfill},
+  arrow/.style={-{Stealth[length=2mm]},draw=ink,line width=.8pt},
+  wire/.style={draw=ink,line width=.8pt},
+  detail/.style={font=\sffamily\fontsize{8}{10}\selectfont,text=muted,align=center},
+  paneltitle/.style={font=\sffamily\bfseries\fontsize{10}{13}\selectfont,align=center}
+]
+% Fixed panel bounds and aligned rows keep the overall figure compact.
+\begin{scope}[on background layer]
+  \filldraw[fill=bluefill,draw=black!16,rounded corners=4pt]
+    (-4.15,1.0) rectangle (4.15,-13.6);
+  \filldraw[fill=bluefill,draw=black!16,rounded corners=4pt]
+    (4.8,1.0) rectangle (11.0,-13.6);
+\end{scope}
+\node[font=\sffamily\bfseries\fontsize{12}{15}\selectfont] at (3.425,1.85)
+  {Quy trình nhận diện cử chỉ tay tĩnh};
+\node[paneltitle] at (0,.48) {A. Huấn luyện và đánh giá offline};
+\node[paneltitle] at (7.7,.48) {B. Suy luận webcam};
+
+\node[wide] (data) at (0,-.85)
+  {\textbf{Dữ liệu RGB sáu lớp · 38.687 ảnh}\\
+   Thống nhất nhãn, giữ cố định split\\
+   Train / validation / test};
+\node[wide] (prep) at (0,-3.1)
+  {\textbf{MediaPipe Hand Landmarker · IMAGE}\\
+   Một bàn tay, 21 landmark\\
+   Giữ: 24.755 ảnh · Loại: 13.932 ảnh\\
+   Train 17.385 · Val 3.690 · Test 3.680};
+\draw[arrow] (data.south) -- (prep.north);
+
+% RF and MLP share the same normalized landmark representation.
+\node[half] (landmark) at (-2.05,-5.35)
+  {\textbf{Vector landmark}\\Gốc tại cổ tay\\Chuẩn hóa; 63 chiều};
+\node[half] (roi) at (2.05,-5.35)
+  {\textbf{Ảnh ROI bàn tay}\\Vuông, mở rộng $1{,}4\times$\\Resize $128^2$ / $224^2$};
+\coordinate (fork) at (0,-4.35);
+\draw[wire] (prep.south) -- (fork);
+\draw[arrow] (fork) -| (landmark.north);
+\draw[arrow] (fork) -| (roi.north);
+\node[half] (lmModels) at (-2.05,-7.2)
+  {\textbf{RF \quad / \quad MLP}\\Scaler cho MLP\\Chỉ fit trên train};
+\node[half] (cnnModels) at (2.05,-7.2)
+  {\textbf{Các ứng viên CNN}\\GAP / spatial\\MobileNetV3-Small};
+\draw[arrow] (landmark) -- (lmModels);
+\draw[arrow] (roi) -- (cnnModels);
+\coordinate (merge) at (0,-8.35);
+\draw[wire] (lmModels.south) |- (merge);
+\draw[wire] (cnnModels.south) |- (merge);
+\node[wide] (select) at (0,-9.3)
+  {\textbf{Huấn luyện và lựa chọn}\\
+   Train: học · Validation: chọn\\
+   macro-F1 cao; hòa: loss thấp};
+\draw[arrow] (merge) -- (select.north);
+\node[wide,result] (test) at (0,-11.2)
+  {\textbf{Đánh giá trên 3.680 ảnh test}\\
+   Accuracy · macro-Precision / Recall / F1\\
+   Ma trận nhầm lẫn và phân tích lỗi};
+\draw[arrow] (select) -- (test);
+\node[wide,result] (artifact) at (0,-12.85)
+  {\textbf{Lưu mô hình và cấu hình}\\Trọng số, scaler, tiền xử lý};
+\draw[arrow] (test) -- (artifact);
+
+% At runtime, one of the trained classifiers is loaded.
+\node[online] (camera) at (7.35,-.85)
+  {\textbf{Khung hình webcam}\\Chuyển BGR sang RGB};
+\node[online] (detector) at (7.35,-3.1)
+  {\textbf{MediaPipe · VIDEO}\\Cùng cấu hình tiền xử lý};
+\node[online] (input) at (7.35,-5.35)
+  {\textbf{Chuẩn bị đầu vào}\\Landmark 63 chiều\\hoặc ảnh ROI cho CNN};
+\node[online] (predict) at (7.35,-7.2)
+  {\textbf{Bộ phân loại đã nạp}\\RF / MLP / CNN\\Xác suất của sáu lớp};
+\node[online] (filter) at (7.35,-9.3)
+  {\textbf{Lọc dự đoán}\\Ngưỡng tin cậy\\Ổn định thời gian};
+\node[online,result] (display) at (7.35,-11.45)
+  {\textbf{Hiển thị kết quả}\\Nhãn / trạng thái\\Landmark, ROI và FPS};
+\foreach \a/\b in {camera/detector,detector/input,input/predict,predict/filter,filter/display}
+  \draw[arrow] (\a.south) -- (\b.north);
+\node[detail,anchor=west] at (7.5,-4.25) {Tay hợp lệ};
+
+% Rejected frames bypass the classifier and go straight to status display.
+\draw[arrow,draw=alert] (detector.east) -- (10.25,-3.1)
+  -- (10.25,-11.45) -- (display.east);
+\node[detail,text=alert,fill=bluefill,inner sep=3pt,text width=1.15cm]
+  at (10.25,-7.2) {Không\\có tay\\hoặc lỗi};
+\node[detail,text width=4.6cm] at (7.5,-12.85)
+  {Ổn định: \texttt{recognized}\\Chưa đủ: \texttt{uncertain}\\Không có tay: \texttt{no\_hand}};
+
+% The handoff stays in the gutter between the two panels.
+\draw[arrow,dashed,draw=lineblue] (artifact.east)
+  -- (4.45,-12.85) -- (4.45,-7.2) -- (predict.west);
+\node[detail,text width=15cm] at (3.425,-14.15)
+  {Nét đứt: nạp mô hình và cấu hình đã lưu. Ba bộ phân loại là các lựa chọn độc lập.\\
+   Accuracy offline tính trên ảnh qua detector; không đồng nhất với Accuracy webcam.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+seed,architecture,model,actual_epochs,best_epoch,training_time_s,fit_wall_time_s,device,cpu,cpu_count,gpu
+42,gap,cnn,60.0,59.0,4934.336638862,5593.878490440001,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+42,mlp,mlp,59.0,51.0,19.030529634999766,22.689264458999787,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+42,mobilenet_v3_small,cnn,40.0,35.0,6017.782856264001,6696.910215607999,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+42,rf,rf,,,19.16706689900002,19.6300804399998,cpu,Intel(R) Xeon(R) CPU @ 2.00GHz,4,
+42,spatial,cnn,58.0,46.0,4747.598357805005,5383.5274269189995,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+43,gap,cnn,60.0,51.0,5255.797800218985,5963.712748985003,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+43,mlp,mlp,51.0,43.0,18.91269333300079,22.390141677999054,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+43,mobilenet_v3_small,cnn,40.0,38.0,6016.543889090019,6691.979556311002,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+43,rf,rf,,,21.510265721000906,22.065005060998374,cpu,Intel(R) Xeon(R) CPU @ 2.00GHz,4,
+43,spatial,cnn,54.0,42.0,4468.334675550985,5068.238731546004,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+44,gap,cnn,60.0,55.0,3592.033759870999,4010.8089399500004,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+44,mlp,mlp,31.0,23.0,10.232736195983307,12.250425403006375,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+44,mobilenet_v3_small,cnn,40.0,38.0,4731.22195610301,5208.721772000001,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4
+44,rf,rf,,,20.098171596997418,20.608074601004773,cpu,Intel(R) Xeon(R) CPU @ 2.00GHz,4,
+44,spatial,cnn,46.0,34.0,2775.890364933006,3098.3459591500005,cuda,Intel(R) Xeon(R) CPU @ 2.00GHz,4,Tesla T4

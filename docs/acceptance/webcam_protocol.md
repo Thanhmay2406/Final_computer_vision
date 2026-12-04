@@ -1,6 +1,8 @@
 # Nghiệm thu webcam và benchmark end-to-end
 
-Dùng checkpoint full `results_v2/kaggle_full_manual_002/experiment/final` và dữ liệu `data_v2`. Source đo đã có; không cần train lại để nghiệm thu. Không sửa metric hoặc dự đoán test gốc.
+Workspace dùng `~/.venv` (Python 3.14.8, MediaPipe 1.1.0). Webcam dùng `--runtime-profile shared-python314`, ghi fingerprint thực thi tách khỏi fingerprint huấn luyện 0.10.21. Detector và predictor đã kiểm tra bằng ảnh train/ảnh trống; nghiệm thu camera vật lý và UI phải ghi nhận riêng. Công cụ benchmark lịch sử vẫn yêu cầu đúng runtime/dataset của checkpoint, không tự dùng profile webcam mới.
+
+Dùng checkpoint full `results_v2/kaggle_full_manual_002/experiment/final` để chạy webcam không cần dataset. Dataset manual_002 đã dọn; đo lại classifier phải khôi phục đúng dataset khớp manifest vào đường dẫn riêng. Source đo đã có; không cần train lại để nghiệm thu. Không sửa metric hoặc dự đoán test gốc.
 
 ## Hai chế độ hiển thị
 
@@ -30,7 +32,7 @@ Với từng RF/MLP/CNN, quan sát cả nhãn và trạng thái. Điền [manual
 Ví dụ chạy thử tự do (không ghi ảnh/video):
 
 ```bash
-.venv-v2/bin/python scripts/webcam_demo.py --model mlp --mode count \
+~/.venv/bin/python scripts/webcam_demo.py --runtime-profile shared-python314 --model mlp --mode count \
   --checkpoint-dir results_v2/kaggle_full_manual_002/experiment/final \
   --camera 0 --width 640 --height 480 \
   --output-dir results_v2/kaggle_full_manual_002/acceptance/live_mlp_manual_02
@@ -43,9 +45,9 @@ Ví dụ chạy thử tự do (không ghi ảnh/video):
 Chỉ sử dụng video mà nhóm cung cấp hoặc đồng ý ghi rõ ràng. Cần ít nhất330 frame giải mã được:30 warm-up+300 đo, một tay hiện đủ nhiều (protocol deployment yêu cầu≥80% frame được detector phát hiện). Nên có đủ sáu tư thế, chuyển tay và khoảng cách/nền tương tự điều kiện demo. Tránh diễn giải bộ benchmark tốc độ này thành test tổng quát hóa.
 
 ```bash
-.venv-v2/bin/python scripts/benchmark_v2.py \
+~/.venv/bin/python scripts/benchmark_v2.py \
   --results-root results_v2/kaggle_full_manual_002/experiment/final \
-  --data-root data_v2 \
+  --data-root /path/to/restored-manual-002-data \
   --output-dir results_v2/kaggle_full_manual_002/benchmarks/common_video_01 \
   --video /path/to/hand-video.mp4 --display
 ```

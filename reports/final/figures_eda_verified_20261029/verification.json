@@ -1,0 +1,162 @@
+{
+  "source_manifest_sha256": "fdd5bf3d422c0fadf973cf5450bda649bdd243a647e800b62a62cc8c4a90dadf",
+  "derived_manifest_sha256": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+  "full_runs_matched": 15,
+  "final_prediction_cohorts_matched": 9,
+  "full_run_records": [
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/runs/rf/run.json",
+      "sha256": "af5fa87868f5aee468234d58e59bed245e83baf83054ac19ecc53365405ebcc2"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/runs/mlp/run.json",
+      "sha256": "0d4aa5cf99696b193909d122802cc1a06daa61f5e3ce258bfe70f78f371a5922"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/candidates/gap/run.json",
+      "sha256": "54be53c864f110283b7f3ea781be73daa8ad6f69f70c37353f0f5910be46a743"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/candidates/spatial/run.json",
+      "sha256": "fc3ca27923ace21588586deb98a5204da23aa527f63fe23f4467ecb943ff77ee"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/candidates/mobilenet_v3_small/run.json",
+      "sha256": "b29e894895be38ad845c6d8151bb23045386378a088010e27d163e81275670e3"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/runs/rf/run.json",
+      "sha256": "8976beb6c3fc9d53c43e578df2f44d8cc68c62cb76267b309cbc163d720203ec"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/runs/mlp/run.json",
+      "sha256": "eea7b2129244ad6d73bb3f5ff8b8d18e67be9d05c21fea4986078c02d85ffdda"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/candidates/gap/run.json",
+      "sha256": "14ed672af1aa1ed7e37434be892ea3098ceda4a2a1dd41bace02c07ac77e54dc"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/candidates/spatial/run.json",
+      "sha256": "6bb62a30386a596183cfdb069b4c0103af966273358e71db98754c3419463ec5"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/candidates/mobilenet_v3_small/run.json",
+      "sha256": "b54213b7dbf2c57fc580f62bc088a5a89a7f4bb2adde0c3ed670c265910ca342"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/runs/rf/run.json",
+      "sha256": "223c2024a091ad46d70dd60ba71a3d9926bc11c21366b9a1aa8076f4fd2b058b"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/runs/mlp/run.json",
+      "sha256": "31897674e56f5a7bfa63d7c2aa61ed0502b84808a286fd45acaee60e44fd08c3"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/candidates/gap/run.json",
+      "sha256": "874087654ab6cef23e77ce0460eb1640cb1798dd34b97a63027d5fe91a55a925"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/candidates/spatial/run.json",
+      "sha256": "c385fa1580185e3d1f3d9f60e899ae46ceb446d62ae725f3eec5486891f95f79"
+    },
+    {
+      "path": "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/candidates/mobilenet_v3_small/run.json",
+      "sha256": "8e81185898b5e3fbe04930c76923fa8f0e4b757814e2772b0e226053a343744c"
+    }
+  ],
+  "previous_eda_matches_current_manifest": true,
+  "inputs": {
+    "results_v2/revision_20261025/source_data/metadata/annotation_exclusions.csv": "8840283e55cba3e2390fd40b6ce911d1d8b9e7832f2e207f2cceef22a3544144",
+    "results_v2/revision_20261025/source_data/metadata/manifest.csv": "fdd5bf3d422c0fadf973cf5450bda649bdd243a647e800b62a62cc8c4a90dadf",
+    "results_v2/revision_20261025/source_data/metadata/cross_split_similarity.csv": "6876ca780163690c3fa1f2420cc758dfb76ab8e2160ef900097df5477995ccd9",
+    "results_v2/revision_20261025/source_data/metadata/similarity_exclusions.csv": "61b6a37209e02bd9141affeaa44b0226c50ff5772a4d6ba5f9d0059382ca3cd0",
+    "results_v2/revision_20261025/derived_data/metadata/manifest.csv": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+    "results_v2/revision_20261025/derived_data/metadata/rejections.csv": "d53363b8fb2a990bc3952273c6023b706ce4b25fc9c287f2289bcfa2acf4d83b",
+    "results_v2/revision_20261025/derived_data/metadata/preparation_report.json": "93af69f23ee2112902876d26b7096832cc5b197e51958fe9b14b02f0231ccbba",
+    "results_v2/revision_20261025/source_data/metadata/source_report.json": "5ce1adbb8fed4017ec89642ac120d06eaec36b794b3709e44f47013bb0b03120",
+    "reports/revision_20261025/eda/gallery_samples.csv": "0b98331fc8e3526f0d570e56f844002f5166daa9a7b2355ef708d82f2e922cb6",
+    "handgesture/data.py": "02ea8a50f393e5c7853f07447ddcec8072830c8e1e62918fe97c5bd490604235",
+    "handgesture/live.py": "148985d9d473fbb1c5e94b3d3fd21c2b2db574d4d007eb399604a03d26f5fa34",
+    "handgesture/preprocessing.py": "6d8fbfb7fddcc61ba0405cf0677b3e44e269b5518c7916ee840672d5a0782968",
+    "handgesture/revision.py": "77e1c85d56ca8691a2e7487e7118733bc269fd47b045cd92fe6b1faf88310883",
+    "scripts/run_repair_training.py": "cbfdb870439c2795f8d6013ddb7507e15e353c64112c98e67d6e32d248a47a32",
+    "scripts/build_report_figures.py": "5e55ad82ac639cbade2938e934525905ad09a6063bca4eaa707af4e699c6c8fb",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/runs/rf/run.json": "af5fa87868f5aee468234d58e59bed245e83baf83054ac19ecc53365405ebcc2",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/runs/mlp/run.json": "0d4aa5cf99696b193909d122802cc1a06daa61f5e3ce258bfe70f78f371a5922",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/candidates/gap/run.json": "54be53c864f110283b7f3ea781be73daa8ad6f69f70c37353f0f5910be46a743",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/candidates/spatial/run.json": "fc3ca27923ace21588586deb98a5204da23aa527f63fe23f4467ecb943ff77ee",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/candidates/mobilenet_v3_small/run.json": "b29e894895be38ad845c6d8151bb23045386378a088010e27d163e81275670e3",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/runs/rf/run.json": "8976beb6c3fc9d53c43e578df2f44d8cc68c62cb76267b309cbc163d720203ec",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/runs/mlp/run.json": "eea7b2129244ad6d73bb3f5ff8b8d18e67be9d05c21fea4986078c02d85ffdda",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/candidates/gap/run.json": "14ed672af1aa1ed7e37434be892ea3098ceda4a2a1dd41bace02c07ac77e54dc",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/candidates/spatial/run.json": "6bb62a30386a596183cfdb069b4c0103af966273358e71db98754c3419463ec5",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/candidates/mobilenet_v3_small/run.json": "b54213b7dbf2c57fc580f62bc088a5a89a7f4bb2adde0c3ed670c265910ca342",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/runs/rf/run.json": "223c2024a091ad46d70dd60ba71a3d9926bc11c21366b9a1aa8076f4fd2b058b",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/runs/mlp/run.json": "31897674e56f5a7bfa63d7c2aa61ed0502b84808a286fd45acaee60e44fd08c3",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/candidates/gap/run.json": "874087654ab6cef23e77ce0460eb1640cb1798dd34b97a63027d5fe91a55a925",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/candidates/spatial/run.json": "c385fa1580185e3d1f3d9f60e899ae46ceb446d62ae725f3eec5486891f95f79",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/candidates/mobilenet_v3_small/run.json": "8e81185898b5e3fbe04930c76923fa8f0e4b757814e2772b0e226053a343744c",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/final/rf/test_predictions.csv": "bba8fb76fa6a1296cbd585783c291aeb0e9e66fa46dc1f7e2a73a0f44b6610d6",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/final/mlp/test_predictions.csv": "e0ecf104d9dd7ca33d0fe0ea3faf75137e1f61b0812c2757c1e2fd542963b0ce",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_42/final/cnn/test_predictions.csv": "cf4fea58d203735d23af19df19372bc5e8d2fc5d6e7370be26a46cc1d88636b8",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/final/rf/test_predictions.csv": "ec6388198f323bb6443cc9de609bb5f90f344f4150b63eae27bfb275470e28e5",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/final/mlp/test_predictions.csv": "641c574f8c1ec92c31bb1a82d578973f7c033ff28f95757bc2c5504e1ed1da7e",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_43/final/cnn/test_predictions.csv": "dbdfede8dfc51b18206866ec6e1bffd6eb09135ac2ba4212ebfb8dcc4b4bf292",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/final/rf/test_predictions.csv": "6f5b3b91578c081c5cac3be4e9ddd1df82cbc44fd40172815ef54cf28e464735",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/final/mlp/test_predictions.csv": "ae930e798eecc33250e6588194cc89c64ee8ea7d39c0660dcc29cd5e2fd60427",
+    "results_v2/revision_20261025/report_completion_20261028/retry_locked_bundle/binary_run/full_experiment/seed_44/final/cnn/test_predictions.csv": "ac71851c90f99b3a87f8ffbfba57374597966cc82b99b6781e7b630f0e08f99b",
+    "reports/revision_20261025/eda/class_counts.csv": "6ebc123935312b3bfc486ae2bc11a6a0b3ef4a45dc3696b9aca56e86a904eba1",
+    "reports/revision_20261025/eda/split_counts.csv": "68607f30ef42b92ccfd7e0c56c365e8c45b041640b96603e074fe95d5c48d9fb",
+    "reports/revision_20261025/eda/bbox_area_coverage.csv": "b642341ccd74eff9d7d79e402e3b845e4974a99b9145ecb431aeb33b6ce2f019"
+  },
+  "figures": [
+    {
+      "id": "F03",
+      "caption": "Phân bố ảnh, tỷ lệ tạo đầu vào hợp lệ và số người. Ba tập không giao user_id trong phiên này; coverage không phải Accuracy, không bảo đảm test chưa từng được dự án quan sát.",
+      "files": [
+        "F03a_phan_bo_anh.png",
+        "F03a_phan_bo_anh.svg",
+        "F03b_coverage_nguoi.png",
+        "F03b_coverage_nguoi.svg"
+      ],
+      "sources": [
+        "results_v2/revision_20261025/source_data/metadata/manifest.csv",
+        "results_v2/revision_20261025/derived_data/metadata/manifest.csv"
+      ]
+    },
+    {
+      "id": "F04",
+      "caption": "Đặc điểm ảnh nguồn và coverage. Bbox diện tích lấy từ annotation, khác ROI landmark; quan hệ thống kê này chưa chứng minh nguyên nhân thất bại.",
+      "files": [
+        "F04a_anh_theo_nguoi.png",
+        "F04a_anh_theo_nguoi.svg",
+        "F04b_ty_le_khung.png",
+        "F04b_ty_le_khung.svg",
+        "F04c_coverage_dien_tich.png",
+        "F04c_coverage_dien_tich.svg"
+      ],
+      "sources": [
+        "results_v2/revision_20261025/source_data/metadata/manifest.csv",
+        "results_v2/revision_20261025/derived_data/metadata/manifest.csv"
+      ]
+    }
+  ],
+  "generator": "scripts/refresh_report_eda.py",
+  "outputs": {
+    "F03a_phan_bo_anh.png": "d2f3fefee28a67f1a09c5a0d322d2708c20cda3c99db2336fe04c297ebc466dd",
+    "F03a_phan_bo_anh.svg": "a539c5138783e7fc103269e257e103bf6bfaeb5172f5656972aa6db63a68d8b5",
+    "F03b_coverage_nguoi.png": "87882a8262c076591dc72badf51d765d37f47e2047ce2f2892d8576d73d38e36",
+    "F03b_coverage_nguoi.svg": "83349a44fa82f7ac8e7da829edb7069b9fbb2bedba044670dd63eb791fcf0c8d",
+    "F04a_anh_theo_nguoi.png": "99d082acb98b73c5d8be1b65f589b5a536915216957eeda5eeb77069044b90f1",
+    "F04a_anh_theo_nguoi.svg": "da6956b7f9c8325bc4e178732cee68e948590d2841d80a1eb3851fa96c833675",
+    "F04b_ty_le_khung.png": "58e725d592e98562d2d60e50982d5b503bcccf2abc8438ceee25b903314c85fb",
+    "F04b_ty_le_khung.svg": "737282addaf88d3cfbab1fd66e68856d2ed6b2b95e742382b139c969873b4bd2",
+    "F04c_coverage_dien_tich.png": "2f4f15bffa49a15ad34e7db9dedf4c8dec6d3541133d8f22dc4c23ada06466a3",
+    "F04c_coverage_dien_tich.svg": "e34a36a4a4c17ec56377c22e98e385fafaecf2d1e0a8f816219d527a4e10e18f",
+    "class_counts.csv": "6ebc123935312b3bfc486ae2bc11a6a0b3ef4a45dc3696b9aca56e86a904eba1",
+    "coverage_by_split_class.csv": "70d4d9f3a5c6ebe0d8710a71a89db4756236dcdd677a01d9b85036c94799f4a7",
+    "split_counts.csv": "1482e3c8e20fdfe49d27498a4141f1ea594a51cd3e1126b1909b5e9e1949ecf9",
+    "summary.json": "de54a3956273cc1874a4d707fe31892b803fb11d0fdf680b751b58b92088ec5a"
+  }
+}

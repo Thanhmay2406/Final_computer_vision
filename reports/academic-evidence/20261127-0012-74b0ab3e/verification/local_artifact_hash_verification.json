@@ -1,0 +1,49 @@
+{
+  "checked_files": 35,
+  "passed": 35,
+  "failed": [],
+  "preprocessing_fingerprint": "35d0e951354d6e21f73e00f4d97ce237afb73f653eb2d5c275c5a6eafe3da3ce",
+  "cross_seed_selection": {
+    "selected_architecture": "mobilenet_v3_small",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "candidates": [
+      {
+        "architecture": "gap",
+        "mean_validation_macro_f1": 0.6740420875903305,
+        "mean_validation_loss": 0.9331409035414868
+      },
+      {
+        "architecture": "mobilenet_v3_small",
+        "mean_validation_macro_f1": 0.9845932243851356,
+        "mean_validation_loss": 0.0509832169169936
+      },
+      {
+        "architecture": "spatial",
+        "mean_validation_macro_f1": 0.9755695001785312,
+        "mean_validation_loss": 0.08060894518540311
+      }
+    ],
+    "criterion": "mean validation macro-F1 across seeds, then mean validation loss; test not used",
+    "source_manifest_sha256": "fdd5bf3d422c0fadf973cf5450bda649bdd243a647e800b62a62cc8c4a90dadf",
+    "derived_manifest_sha256": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+    "preprocessing_fingerprint": "35d0e951354d6e21f73e00f4d97ce237afb73f653eb2d5c275c5a6eafe3da3ce",
+    "smoke_test": false,
+    "checkpoint_sha256": {
+      "seed_42/gap": "5c171c5fdd496ca8399ac65598f1439a042eeb5241c24f03b79bfe853d553b69",
+      "seed_42/spatial": "1c5d8abf3e39e645ded2c87da800bdcd9b4a4c7fcfaad4ae0cab94ca64818e24",
+      "seed_42/mobilenet_v3_small": "fa912f048cb10948c7817b043b7ca9874dc2df3bb0120cad70bbe3aa1aac9632",
+      "seed_43/gap": "ea74c82371223240f21e77f7bc23e8b996b243d9f63faa32685490925bc81578",
+      "seed_43/spatial": "57c5ffcee55b4b2b1d017e2b123d6541bfc65e656f5c78929edfe32207a5b8ec",
+      "seed_43/mobilenet_v3_small": "bf471d491a8c327f7caa859f456da28ba2080f8f697eae5f5a84ce5a11ae87b4",
+      "seed_44/gap": "fd370cdc4c2ec5f53c1cdedb06238e06d56296ed5aa447ef364518eb1494ca9e",
+      "seed_44/spatial": "8b3fbad430d5d770e759530f4cbd5ee520f168150786b68612cc91bc1be6a9f7",
+      "seed_44/mobilenet_v3_small": "cca3fb2af43e791d74fa8562bb1f481cb1dd7c5d4bd451fc2f369ce319119d12"
+    }
+  },
+  "all_checkpoint_artifacts_match_run_json": true,
+  "note": "Exact checksums verified only for listed files; source archive and every source image were not rehashed."
+}

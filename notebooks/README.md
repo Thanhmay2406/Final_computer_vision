@@ -1,15 +1,16 @@
-# Notebook
+# Notebook v2
 
 | Vị trí | Vai trò |
 |---|---|
-| `kaggle_v2/07_interactive_workflow.ipynb` | Notebook chính để chạy từng bước trên Kaggle; smoke mặc định, có cờ full/test |
-| `kaggle_v2/00`–`05` | Các bước v2 tách riêng: preprocessing, RF, MLP, CNN candidates, finalize, compare |
-| `kaggle_v2/06_full_experiment.ipynb` | Chạy chuỗi tự động trong môi trường tương thích, không thay notebook thủ công chính |
-| `kaggle/` | Notebook baseline lịch sử |
-| `EDA.ipynb` | Khảo sát dữ liệu ban đầu, không phải kết quả full v2 |
+| `kaggle_v2/07_interactive_workflow.ipynb` | Chạy từng cell trên Kaggle; smoke mặc định, test có cờ riêng |
+| `kaggle_v2/00`–`05` | Preprocessing, RF, MLP, CNN candidates, finalize và compare tách bước |
+| `kaggle_v2/06_full_experiment.ipynb` | Workflow v2 tự động |
+| `EDA.ipynb` | Snapshot EDA nguồn lịch sử, giữ để tái tạo hình trong báo cáo hiện tại |
 
-Notebook phân phối sinh từ source `handgesture/` và `scripts/`, không chứa output. Không chép output full vào notebook phân phối: snapshot đã chạy nằm ở `full_manual_002.executed.ipynb` ở workspace local (có ảnh nguồn, không public). Snapshot này dùng để xem bằng chứng, không Run All lên cùng output path để train đè.
+Bộ notebook v2 là workflow một seed. Phiên chính `revision_20261025` sử dụng giao thức ba seed và split theo người qua các script repair; xem [giao thức](../docs/Giao_Thuc_Thuc_Nghiem_Sua_Chua.md) và [EDA mới](../reports/revision_20261025/eda/README.md).
 
-Sinh lại notebook bằng `scripts/build_kaggle_notebooks.py` và `scripts/build_v2_notebooks.py` từ gốc repo. Hướng dẫn full/kernel nằm ở README gốc.
+Notebook phân phối nhúng source từ `handgesture/` và `scripts/`, không chứa output. Sinh lại bằng `python scripts/build_v2_notebooks.py`; bộ sinh này gọi cả `build_interactive_notebook.py`. Không sửa source nhúng bằng tay.
 
-Số liệu để viết báo cáo có ở [reports/manual_002](../reports/manual_002/README.md); chạy webcam dùng checkpoint GitHub Release như README gốc, không cần notebook đã thực thi hoặc dataset ảnh.
+Notebook baseline và snapshot train manual_002 đã dọn. `EDA.ipynb` chứa output ảnh lịch sử, là tài nguyên báo cáo local được Git bỏ qua; không chạy lại bằng ảnh baseline đã xóa. Bộ xuất `reports/final/eda/export_eda.py` đọc snapshot và metadata còn giữ.
+
+Model webcam vẫn dùng manual_002 như [README](../README.md). Số liệu cũ tại [reports/manual_002](../reports/manual_002/README.md), không trộn với revision mới.

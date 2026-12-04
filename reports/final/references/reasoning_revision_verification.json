@@ -1,0 +1,243 @@
+{
+  "document": "reports/final/BaoCao_TGMT_da_chinh_sua.docx",
+  "backup": "reports/final/backups/BaoCao_TGMT_da_chinh_sua_before_reasoning_revision_7e7e5082ace9.docx",
+  "before_sha256": "7e7e5082ace9e29268192be6a8d2938091f6116b2f95f1b832e796a7f03da1c1",
+  "content_revision_sha256": "7fe99836e214e11482de42f6dcc8d5717f446492b0da43fcb43e9a8009bfbed6",
+  "edited_paragraph_indices": [
+    63,
+    64,
+    68,
+    74,
+    108,
+    116,
+    120,
+    128,
+    131,
+    140,
+    143,
+    162,
+    166,
+    169,
+    175,
+    182,
+    185,
+    194,
+    195,
+    196,
+    198,
+    204,
+    206,
+    207,
+    210,
+    212,
+    220
+  ],
+  "tables_unchanged": true,
+  "media_unchanged": true,
+  "render_review": "Visually inspected all 28 final page PNGs, including revised headings, EDA, result interpretation, response-time estimate, limitations and TOC; no clipping or overlap observed.",
+  "estimate_seconds": 0.3,
+  "estimate_status": "derived from five consecutive qualifying predictions after history reset; not measured response time",
+  "toc_mapping": {
+    "_Toc1": {
+      "heading": "TÓM TẮT",
+      "page": 4
+    },
+    "_Toc2": {
+      "heading": "1. GIỚI THIỆU",
+      "page": 5
+    },
+    "_Toc3": {
+      "heading": "1.1. Bối cảnh và tính cấp thiết",
+      "page": 5
+    },
+    "_Toc4": {
+      "heading": "1.2. Phát biểu bài toán",
+      "page": 5
+    },
+    "_Toc5": {
+      "heading": "1.3. Mục tiêu tổng quát và mục tiêu cụ thể",
+      "page": 5
+    },
+    "_Toc6": {
+      "heading": "1.4. Đóng góp chính",
+      "page": 5
+    },
+    "_Toc7": {
+      "heading": "1.5. Cấu trúc báo cáo",
+      "page": 5
+    },
+    "_Toc8": {
+      "heading": "2. CƠ SỞ PHƯƠNG PHÁP VÀ CÔNG TRÌNH LIÊN QUAN",
+      "page": 6
+    },
+    "_Toc9": {
+      "heading": "2.1. Hướng tiếp cận dựa trên landmark",
+      "page": 6
+    },
+    "_Toc10": {
+      "heading": "2.2. Hướng tiếp cận dựa trên ảnh RGB và học chuyển giao",
+      "page": 6
+    },
+    "_Toc11": {
+      "heading": "2.3. Dữ liệu cho nhận diện cử chỉ tay",
+      "page": 6
+    },
+    "_Toc12": {
+      "heading": "2.4. Đánh giá, lựa chọn mô hình và tính tái lập",
+      "page": 6
+    },
+    "_Toc13": {
+      "heading": "2.5. Tổng hợp và giới hạn của phạm vi so sánh",
+      "page": 7
+    },
+    "_Toc14": {
+      "heading": "3. PHƯƠNG PHÁP ĐỀ XUẤT",
+      "page": 7
+    },
+    "_Toc15": {
+      "heading": "3.1. Bài toán, mục tiêu và phạm vi thực nghiệm",
+      "page": 7
+    },
+    "_Toc16": {
+      "heading": "3.2. Tiền xử lý và biểu diễn đầu vào",
+      "page": 9
+    },
+    "_Toc17": {
+      "heading": "3.3. Thiết kế các mô hình phân loại",
+      "page": 10
+    },
+    "_Toc18": {
+      "heading": "3.4. Dữ liệu, thiết kế thực nghiệm và huấn luyện",
+      "page": 11
+    },
+    "_Toc19": {
+      "heading": "3.5. Huấn luyện và phương pháp đánh giá",
+      "page": 15
+    },
+    "_Toc20": {
+      "heading": "4. PHÂN TÍCH KẾT QUẢ",
+      "page": 16
+    },
+    "_Toc21": {
+      "heading": "4.1. Môi trường và thời gian huấn luyện",
+      "page": 16
+    },
+    "_Toc22": {
+      "heading": "4.2. Chất lượng phân loại offline và lựa chọn CNN",
+      "page": 17
+    },
+    "_Toc23": {
+      "heading": "4.3. Kết quả theo lớp và phân tích lỗi",
+      "page": 19
+    },
+    "_Toc24": {
+      "heading": "4.4. Ma trận nhầm lẫn của RF và MLP",
+      "page": 20
+    },
+    "_Toc25": {
+      "heading": "4.5. Độ trễ CPU và thử nghiệm webcam",
+      "page": 21
+    },
+    "_Toc26": {
+      "heading": "4.6. Ảnh hưởng của detector và giới hạn dữ liệu",
+      "page": 24
+    },
+    "_Toc27": {
+      "heading": "5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN",
+      "page": 25
+    },
+    "_Toc28": {
+      "heading": "5.1. Tóm tắt các phát hiện",
+      "page": 25
+    },
+    "_Toc29": {
+      "heading": "5.2. Hạn chế nghiên cứu",
+      "page": 25
+    },
+    "_Toc30": {
+      "heading": "5.3. Hướng phát triển",
+      "page": 25
+    },
+    "_Toc31": {
+      "heading": "PHỤ LỤC A. XÂY DỰNG VÀ QUẢN LÝ BỘ DỮ LIỆU",
+      "page": 26
+    },
+    "_Toc32": {
+      "heading": "A.1. Nguồn gốc và kiểm soát chất lượng",
+      "page": 26
+    },
+    "_Toc33": {
+      "heading": "PHỤ LỤC B. CHỈ SỐ ĐÁNH GIÁ THEO LỚP",
+      "page": 27
+    },
+    "_Toc34": {
+      "heading": "B.1. Mô hình Random Forest",
+      "page": 27
+    },
+    "_Toc35": {
+      "heading": "B.2. Mô hình MLP",
+      "page": 27
+    },
+    "_Toc36": {
+      "heading": "B.3. Mô hình CNN",
+      "page": 27
+    },
+    "_Toc37": {
+      "heading": "TÀI LIỆU THAM KHẢO",
+      "page": 28
+    }
+  },
+  "rendered_page_count": 28,
+  "after_sha256": "15a5d1aa38067ae4ba655383b91a7cb63c5eb03c393e6c29acb558df49f6dc98",
+  "changed_zip_entries": [
+    "word/document.xml"
+  ],
+  "changed_body_paragraph_indices": [
+    18,
+    63,
+    64,
+    68,
+    74,
+    108,
+    116,
+    120,
+    128,
+    131,
+    140,
+    143,
+    162,
+    166,
+    169,
+    175,
+    182,
+    185,
+    194,
+    195,
+    196,
+    198,
+    204,
+    206,
+    207,
+    210,
+    212,
+    220
+  ],
+  "table_count": 23,
+  "drawing_xml_unchanged": true,
+  "formulas_unchanged": true,
+  "captions_unchanged": true,
+  "references_unchanged": true,
+  "toc_entries_verified": 37,
+  "render_path": "/tmp/docx_reasoning_revision_20261020/render_final",
+  "artifact_evidence": [
+    "reports/manual_002/final/selection.json",
+    "reports/manual_002/final/comparison/comparison.csv",
+    "reports/manual_002/acceptance/live_comparison.csv",
+    "reports/final/references/eda_source_revision_verification.json",
+    "handgesture/models.py",
+    "handgesture/live.py",
+    "handgesture/training.py"
+  ],
+  "training_rerun": false,
+  "new_experimental_results": false
+}

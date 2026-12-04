@@ -59,7 +59,7 @@ Lệnh benchmark/webcam cho checkpoint hiện hành nằm trong [README gốc](.
 - **Metric phụ thuộc detector:** 38.687 mẫu nguồn →24.755 được giữ (63,99%),13.932 bị loại (36,01%). Split giữ lại17.385/3.690/3.680. Test Accuracy95,57% của CNN chỉ tính trên3.680 mẫu test được giữ, không phản ánh toàn bộ ảnh nguồn hoặc webcam. Dữ liệu Kaggle đã crop và detector còn dùng padding đầu vào được fingerprint; cần nêu giới hạn miền ảnh.
 - **Tinh chỉnh RF/MLP:** có một cấu hình full RF và một full MLP; chưa thấy bảng tìm kiếm nhiều cấu hình RF để chứng minh phần “tinh chỉnh số cây/độ sâu/max_features” của5.3. Có thể báo cáo đây là cấu hình cố định đã thống nhất. Nếu bổ sung nghiên cứu hyperparameter, chọn bằng validation và ghi phiên riêng; không dùng kết quả test hiện tại để săn cấu hình tốt hơn.
 - **CNN pretrained:** đã ghi weights/hash và normalization; là mở rộng có chủ đích. Cần giữ kết quả CNN tự xây trên validation để giải thích lựa chọn, không gộp mọi kiến trúc thành một CNN duy nhất.
-- **Tách lịch sử:** baseline ở `results/` dùng preprocessing/tập đánh giá khác; không tính phần trăm cải thiện trực tiếp từ đó sang full mới. Bản local preprocessing cũ khác manifest Kaggle, nay ở `data_v2_local_archive/`; không dùng với final checkpoint.
+- **Tách lịch sử:** baseline lịch sử (đã dọn khỏi workspace) dùng preprocessing/tập đánh giá khác; không tính phần trăm cải thiện trực tiếp từ đó sang full mới. Bản local preprocessing cũ khác manifest Kaggle đã được dọn; không dùng dữ liệu revision mới thay dataset của final checkpoint cũ.
 
 ## Các điểm kỹ thuật nên cải thiện sau nghiệm thu
 

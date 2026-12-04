@@ -11,9 +11,9 @@ import nbformat
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def build_submission(folder,kernel,smoke=False):
+def build_submission(folder,kernel,smoke=False,program_override=None,dataset_sources=None,deadline_seconds=21600):
     source=nbformat.read(ROOT/'notebooks/kaggle_v2/06_full_experiment.ipynb',4)
-    program='\n\n'.join(c.source for c in source.cells if c.cell_type=='code')
+    program=program_override if program_override is not None else '\n\n'.join(c.source for c in source.cells if c.cell_type=='code')
     if smoke:program=program.replace('SMOKE_TEST = False','SMOKE_TEST = True')
     requirement=(ROOT/'requirements/kaggle.txt').read_text()
     runtime_source=(ROOT/'handgesture/runtime.py').read_text()
@@ -23,7 +23,7 @@ _runtime=types.ModuleType('hg_runtime')
 exec(compile({runtime_source!r},'handgesture/runtime.py','exec'),_runtime.__dict__)
 run_logged,stage,progress=_runtime.run_logged,_runtime.stage,_runtime.progress
 # One absolute deadline includes package installation, compute and export.
-deadline=time.monotonic()+21600
+deadline=time.monotonic()+{int(deadline_seconds)}
 os.environ['HG_KAGGLE']='1'
 os.environ['HG_REQUIRE_CUDA']='1'
 os.environ['HG_PROGRESS_PATH']='/kaggle/working/progress.json'
@@ -66,7 +66,7 @@ except BaseException as exc:
     owner,slug=kernel.split('/')
     metadata={'id':kernel,'title':slug.replace('-',' ').title(),'code_file':'experiment.ipynb',
               'language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,
-              'dataset_sources':['thanhmay2406/hand-gesture','thanhmay2406/hand-gesture-v2-runtime-assets-20261015'],
+              'dataset_sources':dataset_sources if dataset_sources is not None else ['thanhmay2406/hand-gesture','thanhmay2406/hand-gesture-v2-runtime-assets-20261015'],
               'kernel_sources':[],'competition_sources':[]}
     (folder/'kernel-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
 

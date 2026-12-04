@@ -36,3 +36,16 @@ def test_finalization_requires_all_three_distinct_cnn_architectures(tmp_path):
           {'model':'cnn','config':{'architecture':'gap'},'directory':'a'},
           {'model':'cnn','config':{'architecture':'spatial'},'directory':'c'}]
     with pytest.raises(ValueError,match='three'):require_cnn_candidates(rows)
+
+
+def test_model_ready_mlp_inference_does_not_apply_scaler_twice():
+    from sklearn.preprocessing import StandardScaler
+    predictor=GesturePredictor.__new__(GesturePredictor)
+    predictor.kind='mlp';predictor.architecture='mlp'
+    predictor.model=build_model('mlp');predictor.model.eval()
+    predictor.scaler=StandardScaler().fit(np.vstack([np.full(63,10.),np.full(63,14.)]))
+    features=np.full(63,14.)
+    expected=predictor.predict(features)
+    value=predictor.prepare_model_input(features)
+    np.testing.assert_allclose(value.numpy(),np.ones((1,63)),atol=1e-7)
+    np.testing.assert_allclose(predictor.predict_model_input(value),expected,atol=1e-7)

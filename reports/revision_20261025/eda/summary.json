@@ -1,0 +1,19 @@
+{
+  "source_images": 32547,
+  "accepted_images": 29778,
+  "rejected_images": 2769,
+  "source_people": 7438,
+  "accepted_people": 7221,
+  "coverage_pct": 91.4923034381049,
+  "class_imbalance_ratio": 1.0546875,
+  "person_images_median": 1.0,
+  "person_images_max": 103,
+  "person_images_mean": 4.37577305727346,
+  "portrait_images": 25135,
+  "landscape_images": 6855,
+  "square_images": 557,
+  "source_manifest_sha256": "fdd5bf3d422c0fadf973cf5450bda649bdd243a647e800b62a62cc8c4a90dadf",
+  "derived_manifest_sha256": "85a5073b86e6c92898162abea5c5fc9d9adead1bf53711c04dd1ce3639d7a75c",
+  "gallery_split": "train",
+  "gallery_seed": 42
+}

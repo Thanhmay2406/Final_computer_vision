@@ -1,0 +1,198 @@
+{
+  "generator": "scripts/build_clean_webcam_figures.py",
+  "scope": "Historical UI illustration only; checkpoint/runtime not fully identified. No accuracy or current webcam FPS claim.",
+  "added_titles_labels_notes": false,
+  "source_camera_pixels_preserved": true,
+  "figures": [
+    {
+      "file": "F06_so_dem.png",
+      "sha256": "bdd8d94d5397d58f5d436da5f3bbaedc7fa1f52d64d918e7d9428672e1b3e125",
+      "pixels": [
+        1304,
+        1488
+      ],
+      "panels": [
+        {
+          "label": "0",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-26-56.png",
+          "sha256": "27c123b0c162f7dd5ccb1956360e00f52180394d1a8a82b12e46c9b5e1272569",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            0,
+            0,
+            640,
+            480
+          ]
+        },
+        {
+          "label": "1",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-23-39.png",
+          "sha256": "a8e8df92eb5225b9c840447db1ffa8f1591e34c43d98a2730eec3713e1132ee8",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            664,
+            0,
+            1304,
+            480
+          ]
+        },
+        {
+          "label": "2",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-24-15.png",
+          "sha256": "7f4e6a849a88716eb8ecc637896a51af6c3ed6aed4b2cfd303c7aa8472f8df25",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            0,
+            504,
+            640,
+            984
+          ]
+        },
+        {
+          "label": "3",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-24-37.png",
+          "sha256": "626cf09ed83ab4ff12bc1d3b618a51a112972e13fc0571f7797b191ba88fd61b",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            664,
+            504,
+            1304,
+            984
+          ]
+        },
+        {
+          "label": "4",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-25-05.png",
+          "sha256": "0f63a838a1d04f48d286cd3229724bf773b799072cb1bc1e3aa51581c11d5c50",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            0,
+            1008,
+            640,
+            1488
+          ]
+        },
+        {
+          "label": "5",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-26-16.png",
+          "sha256": "9a0e10d5fb71c704d9b309c88134db0b6b932c2f8aa38d75ee87b9055f393ca3",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            664,
+            1008,
+            1304,
+            1488
+          ]
+        }
+      ]
+    },
+    {
+      "file": "F07_keo_bua_bao.png",
+      "sha256": "c66274fc263bdf8a23223a9be106656a0db4aa6be39d459e126ff5e0cb191e60",
+      "pixels": [
+        1304,
+        984
+      ],
+      "panels": [
+        {
+          "label": "Kéo",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-28-19.png",
+          "sha256": "e64a2f69219d8071026a2c5911d240cb374d99d0471a4dd54b1e75f6f9f4fd7c",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            0,
+            0,
+            640,
+            480
+          ]
+        },
+        {
+          "label": "Búa",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-27-18.png",
+          "sha256": "ab1fc462baa15be80ec259627b1af20c2bdcc6d6e9caf48a09570f17e38f176a",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            664,
+            0,
+            1304,
+            480
+          ]
+        },
+        {
+          "label": "Bao",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-27-57.png",
+          "sha256": "85a42441f76480056b3ee8eb2a1bd8d9afd7c06935be7cdf4e37989d726e5b88",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            0,
+            504,
+            640,
+            984
+          ]
+        },
+        {
+          "label": "Ngoài bộ cử chỉ",
+          "source": "reports/final/webcam/Screenshot From 2026-10-20 09-28-34.png",
+          "sha256": "4a8dc600fd92e02ac02bbf405af95e42af9d74e7e870a2e35af6caff3c5a52cc",
+          "crop_box": [
+            25,
+            101,
+            665,
+            581
+          ],
+          "destination_box": [
+            664,
+            504,
+            1304,
+            984
+          ]
+        }
+      ]
+    }
+  ]
+}

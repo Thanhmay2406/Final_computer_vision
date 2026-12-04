@@ -298,7 +298,7 @@ def predict_dataset(predictor,frame,data_root):
     return pass_epoch(predictor.model,DataLoader(dataset,batch_size=64),'cpu')[2]
 
 
-def finalize(data_root,rf_dir,mlp_dir,cnn_dirs,output_root):
+def finalize(data_root,rf_dir,mlp_dir,cnn_dirs,output_root,cnn_selection_records=None):
     records=[read_run(rf_dir),read_run(mlp_dir)]+[read_run(p) for p in cnn_dirs]
     require_cnn_candidates(records[2:])
     if len({protocol_identity(r) for r in records})!=1:raise ValueError('Mixed experiment protocol')
@@ -317,14 +317,35 @@ def finalize(data_root,rf_dir,mlp_dir,cnn_dirs,output_root):
                 or (not reference['smoke_test'] and set(p.index)!=set(validation.index))
                 or not np.array_equal(p.y_true,validation.loc[p.index].class_id)):
             raise ValueError('Validation truth differs from dataset')
-    chosen=choose_cnn(records[2:]);selected=[*records[:2],chosen]
+    cross_seed_selection=None
+    if cnn_selection_records is None:
+        chosen=choose_cnn(records[2:])
+    else:
+        from handgesture.revision import choose_cnn_across_seeds
+        # Re-read all candidates: dictionaries supplied by a caller are not evidence.
+        global_records=[read_run(r['directory']) for r in cnn_selection_records]
+        cross_seed_selection=choose_cnn_across_seeds(global_records)
+        global_by_path={str(Path(r['directory']).resolve()):r for r in global_records}
+        for record in records[2:]:
+            checked=global_by_path.get(str(Path(record['directory']).resolve()))
+            if checked is None or checked['artifact_sha256']!=record['artifact_sha256']:
+                raise ValueError('Current seed candidates differ from cross-seed selection')
+        # Every candidate must have the same validation truth, not just matching IDs.
+        for record in global_records:
+            p=pd.read_csv(Path(record['directory'])/'validation_predictions.csv').set_index('sample_id')
+            if (not set(p.index).issubset(validation.index)
+                    or not np.array_equal(p.y_true,validation.loc[p.index].class_id)):
+                raise ValueError('Cross-seed validation truth differs from dataset')
+        chosen=next(r for r in records[2:] if r['config']['architecture']==cross_seed_selection['selected_architecture'])
+    selected=[*records[:2],chosen]
     output_root=Path(output_root)
     if output_root.exists() and any(output_root.iterdir()):raise ValueError('Final output exists; use a new experiment directory')
     output_root.mkdir(parents=True,exist_ok=True)
-    write_json(output_root/'selection.json',{'criterion':'validation macro-F1, then loss; test not used',
+    write_json(output_root/'selection.json',{'criterion':cross_seed_selection['criterion'] if cross_seed_selection else 'validation macro-F1, then loss; test not used',
            'cnn_candidates':[{'directory':r['directory'],'validation_macro_f1':r['validation_metrics']['macro_f1'],
                               'validation_loss':r['validation_loss'],'checkpoint_sha256':r['artifact_sha256']['model.pt']} for r in records[2:]],
-           'selected_cnn':chosen['directory'],'protocol':reference,'smoke_test':reference['smoke_test']})
+           'selected_cnn':chosen['directory'],'protocol':reference,'smoke_test':reference['smoke_test'],
+           **({'cross_seed_selection':cross_seed_selection} if cross_seed_selection is not None else {})})
     test=frame.loc[frame.split.eq('test')].copy()
     if reference['smoke_test']:test=test.groupby('class_id',group_keys=False).head(4)
     protocol={**reference,'test_sample_ids':test.sample_id.tolist(),

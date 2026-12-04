@@ -1,0 +1,4 @@
+model,architecture,total_parameters,trainable_parameters,checkpoint_bytes,rf_trees,rf_max_depth_observed,rf_total_nodes,initialization
+rf,rf,NA,NA,30632713,300,20,272336,scikit-learn RandomForest; 300 trees per protocol
+mlp,mlp,16838,16838,69885,NA,NA,NA,See model_config.json
+cnn,mobilenet_v3_small,1524006,1524006,6206691,NA,NA,NA,See model_config.json

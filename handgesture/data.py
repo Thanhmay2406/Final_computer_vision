@@ -18,6 +18,17 @@ LM_COLUMNS = [f'lm_{i}' for i in range(63)]
 SPLITS = ['train','validation','test']
 
 
+def validate_subject_splits(frame):
+    """Legacy manifests may omit subjects; a supplied subject column is binding."""
+    if 'user_id' not in frame:
+        return False
+    if frame.user_id.isna().any() or frame.user_id.astype(str).str.strip().eq('').any():
+        raise ValueError('Missing user_id in subject manifest')
+    if frame.groupby('user_id').split.nunique().gt(1).any():
+        raise ValueError('A subject user_id occurs in multiple splits')
+    return True
+
+
 def write_json(path, value):
     path = Path(path)
     path.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
@@ -34,6 +45,9 @@ def safe_path(root, relative):
 def _extract_record(row,source_root,stage,processor):
     item = {'sample_id':row['sample_id'],'split':row['split'],
             'class_id':int(row['class_id']),'gesture':row['gesture']}
+    for name in ['user_id','source_version']:
+        if name in row:
+            item[name]=row[name]
     path = safe_path(source_root,row['image_path'])
     if row.get('image_sha256') and sha256(path) != row['image_sha256']:
         raise ValueError(f'Source image hash mismatch: {path}')
@@ -75,7 +89,8 @@ def _worker_record(row):
     return _extract_record(row,*_WORKER_CONTEXT)
 
 
-def prepare_dataset(source_root, output_root, model_path=None, processor=None, limit=None, workers=0):
+def prepare_dataset(source_root, output_root, model_path=None, processor=None, limit=None, workers=0,
+                    preprocessing_config=None):
     validate_workers(workers)
     progress(stage="preprocessing", status="running", completed=0, total=None, model=None)
     source_root, output_root = Path(source_root).resolve(), Path(output_root).resolve()
@@ -83,13 +98,16 @@ def prepare_dataset(source_root, output_root, model_path=None, processor=None, l
         raise ValueError('Derived data must be outside source dataset')
     manifest = source_root/'metadata/manifest.csv'
     frame = pd.read_csv(manifest,float_precision='round_trip')
+    subject_disjoint = validate_subject_splits(frame)
     if not frame.sample_id.is_unique:
         raise ValueError('Duplicate source sample IDs')
     if limit is not None:
         if limit < 1: raise ValueError('limit must be positive')
         frame = frame.groupby(['split','class_id'],sort=True).head(limit).copy()
     owned = processor is None
-    config = processor.config if processor else PreprocessingConfig(sha256(model_path))
+    config = processor.config if processor else (preprocessing_config or PreprocessingConfig(sha256(model_path)))
+    if preprocessing_config is not None and config!=preprocessing_config:
+        raise ValueError('Processor config differs from explicit preprocessing config')
     identity = {'source_manifest_sha256':sha256(manifest),
                 'preprocessing_fingerprint':config.fingerprint,'limit_per_class_split':limit}
     if output_root.exists():
@@ -156,8 +174,9 @@ def prepare_dataset(source_root, output_root, model_path=None, processor=None, l
                 record.update(status='invalid',reason='duplicate_derived_image')
                 (stage/record['image_path']).unlink(missing_ok=True)
     accepted = pd.DataFrame([r for r in records if r['status']=='ok']).drop(columns=['status','reason'],errors='ignore')
+    provenance = [name for name in ['user_id','source_version'] if name in frame]
     rejected = pd.DataFrame([r for r in records if r['status']!='ok'],
-                            columns=['sample_id','split','class_id','gesture','status','reason'])
+                            columns=['sample_id','split','class_id','gesture',*provenance,'status','reason'])
     if accepted.empty:
         raise ValueError('No accepted samples; inspect staging progress.jsonl')
     metadata = stage/'metadata';metadata.mkdir(exist_ok=True)
@@ -172,8 +191,12 @@ def prepare_dataset(source_root, output_root, model_path=None, processor=None, l
               'class_split_counts':accepted.groupby(['split','gesture']).size().unstack(fill_value=0).to_dict(),
               'rejection_reasons':rejected.reason.value_counts().to_dict(),
               'artifact_sha256':{p.name:sha256(p) for p in [metadata/'manifest.csv',metadata/'rejections.csv']},
-              'limits':['source random split retained; not subject-wise',
-                        'source images were previously cropped; webcam domain differs']}
+              'split_protocol':'subject_disjoint' if subject_disjoint else 'legacy_image_split',
+              'limits':(['source split verified disjoint by user_id; session independence not independently established',
+                         'source image field of view must be verified in source provenance; webcam domain differs']
+                        if subject_disjoint else
+                        ['source random split retained; not subject-wise',
+                         'source images were previously cropped; webcam domain differs'])}
     write_json(metadata/'preparation_report.json',report)
     # Validate complete staged artifact before publishing it.
     load_dataset(stage)
@@ -192,6 +215,12 @@ def load_dataset(root, verify_images=True):
     config = PreprocessingConfig(**report['preprocessing'])
     config.assert_matches(report['preprocessing_fingerprint'])
     frame = pd.read_csv(metadata/'manifest.csv',float_precision='round_trip')
+    subject_disjoint = validate_subject_splits(frame)
+    rejected = pd.read_csv(metadata/'rejections.csv',float_precision='round_trip')
+    if report.get('split_protocol') == 'subject_disjoint':
+        if not subject_disjoint or 'user_id' not in rejected:
+            raise ValueError('Missing user_id in subject dataset')
+        validate_subject_splits(pd.concat([frame,rejected],ignore_index=True))
     required = ['sample_id','split','class_id','gesture','image_path','image_sha256',*LM_COLUMNS]
     if set(required)-set(frame) or frame[required].isna().any().any():
         raise ValueError('Incomplete manifest')

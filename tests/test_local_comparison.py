@@ -1,17 +1,14 @@
 """Local comparison must consume saved outputs without dataset/model loading."""
-import builtins
 from pathlib import Path
 
-import nbformat
-import pandas as pd
 import pytest
 
-from test_result_outputs import fixture_result, support, tree_hashes
+from test_result_outputs import fixture_result, support
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize('working_dir', ['', 'notebooks/kaggle'])
+@pytest.mark.parametrize('working_dir', ['', 'notebooks/kaggle_v2'])
 def test_resolve_local_results_from_kernel_directory(tmp_path, working_dir):
     mod = support()
     local = tmp_path/'project'
@@ -70,47 +67,6 @@ def test_kaggle_fallback_excludes_archive(tmp_path):
     assert dirs == {name: source/'dataset'/name for name in mod.MODEL_ORDER}
     assert output_root == tmp_path/'kaggle/working/hand_gesture'
     assert local_root is None
-
-
-def test_default_notebook_needs_no_dataset_torch_or_model_loader(tmp_path, monkeypatch):
-    for name in ['rf', 'mlp', 'cnn']:
-        fixture_result(tmp_path/'results'/name, name, tmp_path/'unused-images')
-    before = {name: tree_hashes(tmp_path/'results'/name) for name in ['rf', 'mlp', 'cnn']}
-    output = tmp_path/'results/comparison'
-    output.mkdir()
-    (output/'benchmark_protocol.json').write_text('{"stale":true}')
-    nb = nbformat.read(ROOT/'notebooks/kaggle/04_compare_models.ipynb', as_version=4)
-    namespace = {'__name__': '__comparison_test__'}
-    original_import = builtins.__import__
-
-    def no_torch(name, *args, **kwargs):
-        if name.split('.')[0] == 'torch':
-            raise AssertionError('Default comparison must not import Torch')
-        return original_import(name, *args, **kwargs)
-
-    def forbidden(*args, **kwargs):
-        raise AssertionError('Default comparison must not load dataset/models')
-
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(builtins, '__import__', no_torch)
-    import joblib
-    monkeypatch.setattr(joblib, 'load', forbidden)
-    for cell in nb.cells:
-        if cell.cell_type == 'code':
-            exec(compile(cell.source, 'comparison-cell', 'exec'), namespace)
-            for name in ['load_dataset', 'find_data_root', 'load_saved_model', 'benchmark_models']:
-                if name in namespace:namespace[name] = forbidden
-    assert namespace['RUN_BENCHMARK'] is False
-    assert not (output/'benchmark_protocol.json').exists()
-    table = pd.read_csv(output/'comparison.csv')
-    assert table.model.tolist() == ['rf', 'mlp', 'cnn']
-    assert table.accuracy.tolist() == [.5] * 3
-    assert not any('latency' in column for column in table.columns)
-    assert 'Chưa chạy benchmark' in (output/'report.md').read_text()
-    # The notebook has completed under the import guard; our support-based hash utility imports Torch.
-    monkeypatch.setattr(builtins, '__import__', original_import)
-    for name, hashes in before.items():
-        assert tree_hashes(tmp_path/'results'/name) == hashes
 
 
 def test_benchmark_missing_dataset_fails_without_writing_reports(tmp_path):

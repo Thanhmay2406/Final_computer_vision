@@ -113,3 +113,16 @@ class GesturePredictor:
                 tensor=torch.from_numpy(x)
             else: tensor=value
             return self.model(tensor).softmax(1).numpy()[0]
+
+    def prepare_model_input(self,features=None,roi=None):
+        """Complete all input preparation before an inference-only timer starts."""
+        value=self.prepare_input(features,roi)
+        if self.kind=='mlp':
+            return torch.from_numpy(self.scaler.transform(value).astype(np.float32))
+        return value
+
+    def predict_model_input(self,value):
+        """Predict from ready model input; includes neither scaler nor image transforms."""
+        if self.kind=='rf':return self.model.predict_proba(value)[0]
+        with torch.inference_mode():
+            return self.model(value).softmax(1).numpy()[0]
