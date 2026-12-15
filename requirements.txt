@@ -1,0 +1,9 @@
+# Webcam và suy luận CPU trên Python 3.14 (profile shared-python314).
+# Cài từ thư mục gốc repo: python -m pip install -r requirements.txt
+# Gói PyTorch CPU lấy từ kho PyTorch, các gói còn lại có trên PyPI.
+-r requirements/webcam.txt
+-r requirements/webcam-torch.txt
+--extra-index-url https://pypi.org/simple
+
+# Huấn luyện revision trên Kaggle dùng requirements/kaggle.txt trong môi trường riêng.
+# Xem README.md để tải hoặc trỏ tới checkpoint trước khi chạy webcam.
